@@ -41,10 +41,6 @@ class SimulatedSequence:
     phi: np.ndarray
     q1: float
 
-    @property
-    def oracle_fraction(self):
-        """Generating average prevalence, not the realized label fraction."""
-        return float(self.prevalence.mean())
 
 
 def deterministic_seed(base_seed, *parts):

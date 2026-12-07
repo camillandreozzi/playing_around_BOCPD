@@ -2,11 +2,10 @@ import numpy as np
 import pytest
 from scipy.stats import kstest
 
-from bocpd_watermark import SimulationConfig, simulate, randomized_pvalues, SpotConfig
+from bocpd_watermark import SimulationConfig, simulate, randomized_pvalues
 from bocpd_watermark.common import bayesian_fdr, intervals
 from bocpd_watermark.metrics import mask_metrics, onset_delays
 from bocpd_watermark.simulation import deterministic_seed
-from bocpd_watermark.spot import spot_from_pvalues
 
 
 def test_simulator_frequencies_and_reproducibility():
@@ -37,40 +36,6 @@ def test_region_truth_is_not_realized_tokens():
     assert sample.region_mask.sum() == 128
     assert sample.theta.sum() < 128
     assert not sample.phi.any()  # Regions remain truth even when evidence vanishes.
-
-
-def test_spot_scan_against_scalar_reference():
-    p = np.r_[np.linspace(0.0001, 0.003, 30), np.linspace(0.2, 0.99, 70)]
-    config = SpotConfig(level=0.1)
-    result = spot_from_pvalues(p, config)
-    eps = np.clip((np.mean(p < 0.15) - 0.15) / 0.85, 0, 1)
-    n = len(p)
-    grid = np.linspace(0.005, 0.98, max(20, int(np.ceil(3.5 * np.log(n) ** 1.5))))
-    chosen, fallback = grid[-1], True
-    for u in grid:
-        surrogate = (1 - eps) * n ** (-u) / max(np.mean(p < n ** (-u)), 1 / n)
-        if surrogate <= 0.1:
-            chosen, fallback = u, False
-            break
-    assert result.u == chosen
-    assert result.fallback == fallback
-    np.testing.assert_array_equal(result.selected, p < n ** (-chosen))
-
-
-def test_spot_fallback_and_strict_ties():
-    result = spot_from_pvalues(np.full(100, 0.5))
-    assert result.fallback
-    assert not result.selected.any()
-    threshold = 100 ** (-0.98)
-    p = np.r_[threshold, np.full(99, 0.8)]
-    result = spot_from_pvalues(p)
-    assert result.fallback
-    assert not result.selected[0]
-    oracle = spot_from_pvalues(p, oracle_fraction=1)
-    assert not oracle.fallback
-    assert oracle.fraction_estimate == 1
-    with pytest.raises(ValueError):
-        spot_from_pvalues([0.1])
 
 
 def test_metrics_empty_sets_and_fdr_distinction():

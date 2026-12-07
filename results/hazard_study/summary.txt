@@ -1,0 +1,22 @@
+ONLINE HAZARD STUDY
+Within family/length/target maximize calibration signal IoU with signal FDR and null discovery probability <= target. Select one family at primary target using pooled validation IoU with both pooled errors <= primary target. Abstain if none feasible.
+Validation is for selection; final comparison uses fresh evaluation seeds.
+Primary target: 0.05; selected family: constant
+
+Pooled validation at primary target: family | signal IoU | signal FDR | null discovery probability
+abstain | 0.0000 | 0.0000 | 0.0000
+constant | 0.1102 | 0.0497 | 0.0000
+minimum | 0.0851 | 0.0532 | 0.0150
+negative_binomial | 0.1130 | 0.0520 | 0.0025
+weibull | 0.1144 | 0.0575 | 0.0025
+mixture | 0.1011 | 0.0483 | 0.0000
+
+Frozen online choices (thresholds were fitted on calibration, not validation):
+n=256, target=0.01: {"hazard": {"family": "constant", "mean": 100}, "level": 0.01}
+n=256, target=0.05: {"hazard": {"family": "constant", "mean": 256}, "level": 0.025}
+n=256, target=0.1: {"hazard": {"family": "constant", "mean": 1024}, "level": 0.025}
+n=256, target=0.2: {"hazard": {"family": "constant", "mean": 1024}, "level": 0.2}
+n=1024, target=0.01: {"hazard": {"family": "constant", "mean": 64}, "level": 0.01}
+n=1024, target=0.05: {"hazard": {"family": "constant", "mean": 1024}, "level": 0.005}
+n=1024, target=0.1: {"hazard": {"family": "constant", "mean": 256}, "level": 0.05}
+n=1024, target=0.2: {"hazard": {"family": "constant", "mean": 1024}, "level": 0.1}

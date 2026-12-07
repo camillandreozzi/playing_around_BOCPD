@@ -1,0 +1,82 @@
+SOFT RED–GREEN WATERMARK LOCALIZATION — NUMERICAL SUMMARY
+Comparators: Bayesian offline, Bayesian online, WISER, AOL (circular Aligator).
+Only Bayesian online is a causal detector in this benchmark.
+All methods use independent calibration; level denotes its empirical FDR target.
+Calibration maximizes region IoU subject to non-null FDR and all-null discovery probability <= target.
+Calibration is pooled per length/gamma; parameters are frozen before evaluation and may abstain.
+Finite calibration does not guarantee the same FDR on new data or every scenario.
+FDR = mean replicate FDP; mFDR is pooled FP / pooled discoveries; FPR has a null-position denominator.
+IoU(empty, empty)=1. All-null cases are separate; null recall is undefined.
+95% percentile bootstrap intervals resample independent evaluation documents.
+Runtime excludes shared evidence preparation and calibration (see metadata.json).
+Online delay conditions on detected regions; misses are reported separately.
+
+PRIMARY CALIBRATION TARGET: 0.05
+
+REGION EXPERIMENTS
+single_n256_pi0.25_d0.5_g0.5 | bayes_offline | B=200 | IoU=0.0012 [0.0000, 0.0035] | FDR=0.0023 [0.0000, 0.0070] | FPR=0.0013 | recall=0.0014 | token IoU=0.0006 | token FDR=0.0041 | ms=14.423
+single_n256_pi0.25_d0.5_g0.5 | bayes_online | B=200 | IoU=0.0000 [0.0000, 0.0000] | FDR=0.0200 [0.0050, 0.0450] | FPR=0.0002 | recall=0.0000 | token IoU=0.0000 | token FDR=0.0200 | ms=22.370
+single_n256_pi0.25_d0.5_g0.5 | wiser | B=200 | IoU=0.0030 [0.0000, 0.0078] | FDR=0.0063 [0.0000, 0.0176] | FPR=0.0016 | recall=0.0031 | token IoU=0.0017 | token FDR=0.0126 | ms=0.023
+single_n256_pi0.25_d0.5_g0.5 | aol | B=200 | IoU=0.0000 [0.0000, 0.0002] | FDR=0.0000 [0.0000, 0.0000] | FPR=0.0000 | recall=0.0000 | token IoU=0.0000 | token FDR=0.0050 | ms=5.419
+single_n256_pi0.25_d1_g0.5 | bayes_offline | B=200 | IoU=0.0101 [0.0024, 0.0200] | FDR=0.0008 [0.0000, 0.0024] | FPR=0.0007 | recall=0.0105 | token IoU=0.0055 | token FDR=0.0245 | ms=14.704
+single_n256_pi0.25_d1_g0.5 | bayes_online | B=200 | IoU=0.0035 [0.0012, 0.0063] | FDR=0.0226 [0.0050, 0.0429] | FPR=0.0005 | recall=0.0035 | token IoU=0.0034 | token FDR=0.0600 | ms=22.681
+single_n256_pi0.25_d1_g0.5 | wiser | B=200 | IoU=0.0233 [0.0107, 0.0383] | FDR=0.0117 [0.0027, 0.0243] | FPR=0.0047 | recall=0.0243 | token IoU=0.0111 | token FDR=0.0500 | ms=0.029
+single_n256_pi0.25_d1_g0.5 | aol | B=200 | IoU=0.0049 [0.0016, 0.0089] | FDR=0.0000 [0.0000, 0.0000] | FPR=0.0000 | recall=0.0049 | token IoU=0.0037 | token FDR=0.0473 | ms=5.514
+single_n256_pi0.25_d2_g0.5 | bayes_offline | B=200 | IoU=0.0266 [0.0118, 0.0441] | FDR=0.0060 [0.0009, 0.0142] | FPR=0.0061 | recall=0.0296 | token IoU=0.0116 | token FDR=0.0512 | ms=14.600
+single_n256_pi0.25_d2_g0.5 | bayes_online | B=200 | IoU=0.0036 [0.0018, 0.0055] | FDR=0.0200 [0.0050, 0.0426] | FPR=0.0009 | recall=0.0036 | token IoU=0.0046 | token FDR=0.0848 | ms=22.434
+single_n256_pi0.25_d2_g0.5 | wiser | B=200 | IoU=0.0179 [0.0082, 0.0310] | FDR=0.0040 [0.0000, 0.0090] | FPR=0.0019 | recall=0.0185 | token IoU=0.0096 | token FDR=0.0368 | ms=0.026
+single_n256_pi0.25_d2_g0.5 | aol | B=200 | IoU=0.0043 [0.0020, 0.0072] | FDR=0.0056 [0.0000, 0.0156] | FPR=0.0001 | recall=0.0043 | token IoU=0.0027 | token FDR=0.1009 | ms=5.431
+single_n256_pi0.5_d0.5_g0.5 | bayes_offline | B=200 | IoU=0.0049 [0.0000, 0.0118] | FDR=0.0009 [0.0000, 0.0028] | FPR=0.0002 | recall=0.0050 | token IoU=0.0039 | token FDR=0.0076 | ms=14.548
+single_n256_pi0.5_d0.5_g0.5 | bayes_online | B=200 | IoU=0.0004 [0.0000, 0.0009] | FDR=0.0008 [0.0000, 0.0025] | FPR=0.0000 | recall=0.0004 | token IoU=0.0006 | token FDR=0.0025 | ms=22.358
+single_n256_pi0.5_d0.5_g0.5 | wiser | B=200 | IoU=0.0070 [0.0012, 0.0152] | FDR=0.0013 [0.0000, 0.0033] | FPR=0.0004 | recall=0.0071 | token IoU=0.0059 | token FDR=0.0091 | ms=0.023
+single_n256_pi0.5_d0.5_g0.5 | aol | B=200 | IoU=0.0004 [0.0001, 0.0009] | FDR=0.0036 [0.0000, 0.0143] | FPR=0.0002 | recall=0.0004 | token IoU=0.0004 | token FDR=0.0150 | ms=5.433
+single_n256_pi0.5_d1_g0.5 | bayes_offline | B=200 | IoU=0.0844 [0.0560, 0.1140] | FDR=0.0153 [0.0059, 0.0262] | FPR=0.0132 | recall=0.0903 | token IoU=0.0541 | token FDR=0.0891 | ms=14.756
+single_n256_pi0.5_d1_g0.5 | bayes_online | B=200 | IoU=0.0160 [0.0104, 0.0222] | FDR=0.0631 [0.0353, 0.0963] | FPR=0.0026 | recall=0.0162 | token IoU=0.0169 | token FDR=0.1434 | ms=22.769
+single_n256_pi0.5_d1_g0.5 | wiser | B=200 | IoU=0.0579 [0.0378, 0.0810] | FDR=0.0121 [0.0036, 0.0249] | FPR=0.0048 | recall=0.0591 | token IoU=0.0447 | token FDR=0.0714 | ms=0.032
+single_n256_pi0.5_d1_g0.5 | aol | B=200 | IoU=0.0169 [0.0105, 0.0245] | FDR=0.0118 [0.0000, 0.0280] | FPR=0.0006 | recall=0.0170 | token IoU=0.0138 | token FDR=0.1403 | ms=5.468
+single_n256_pi0.5_d2_g0.5 | bayes_offline | B=200 | IoU=0.4830 [0.4354, 0.5308] | FDR=0.0369 [0.0245, 0.0498] | FPR=0.0427 | recall=0.5105 | token IoU=0.2968 | token FDR=0.3780 | ms=14.394
+single_n256_pi0.5_d2_g0.5 | bayes_online | B=200 | IoU=0.1260 [0.1089, 0.1438] | FDR=0.0882 [0.0635, 0.1160] | FPR=0.0143 | recall=0.1289 | token IoU=0.1185 | token FDR=0.3762 | ms=22.190
+single_n256_pi0.5_d2_g0.5 | wiser | B=200 | IoU=0.3049 [0.2658, 0.3479] | FDR=0.0308 [0.0220, 0.0403] | FPR=0.0184 | recall=0.3143 | token IoU=0.2136 | token FDR=0.2896 | ms=0.049
+single_n256_pi0.5_d2_g0.5 | aol | B=200 | IoU=0.1405 [0.1181, 0.1627] | FDR=0.0041 [0.0008, 0.0092] | FPR=0.0009 | recall=0.1409 | token IoU=0.1069 | token FDR=0.4329 | ms=5.393
+single_n256_pi1_d0.5_g0.5 | bayes_offline | B=200 | IoU=0.1030 [0.0733, 0.1336] | FDR=0.0178 [0.0062, 0.0328] | FPR=0.0112 | recall=0.1086 | token IoU=0.1030 | token FDR=0.0178 | ms=14.620
+single_n256_pi1_d0.5_g0.5 | bayes_online | B=200 | IoU=0.0192 [0.0128, 0.0266] | FDR=0.0428 [0.0224, 0.0690] | FPR=0.0037 | recall=0.0195 | token IoU=0.0192 | token FDR=0.0428 | ms=22.517
+single_n256_pi1_d0.5_g0.5 | wiser | B=200 | IoU=0.0789 [0.0591, 0.1010] | FDR=0.0139 [0.0048, 0.0265] | FPR=0.0050 | recall=0.0801 | token IoU=0.0789 | token FDR=0.0139 | ms=0.032
+single_n256_pi1_d0.5_g0.5 | aol | B=200 | IoU=0.0243 [0.0169, 0.0330] | FDR=0.0086 [0.0000, 0.0220] | FPR=0.0005 | recall=0.0244 | token IoU=0.0243 | token FDR=0.0086 | ms=5.433
+single_n256_pi1_d1_g0.5 | bayes_offline | B=200 | IoU=0.6758 [0.6361, 0.7117] | FDR=0.0618 [0.0496, 0.0751] | FPR=0.0690 | recall=0.7256 | token IoU=0.6758 | token FDR=0.0618 | ms=14.433
+single_n256_pi1_d1_g0.5 | bayes_online | B=200 | IoU=0.2347 [0.2152, 0.2555] | FDR=0.0993 [0.0770, 0.1244] | FPR=0.0230 | recall=0.2405 | token IoU=0.2347 | token FDR=0.0993 | ms=22.128
+single_n256_pi1_d1_g0.5 | wiser | B=200 | IoU=0.4807 [0.4335, 0.5215] | FDR=0.0504 [0.0406, 0.0613] | FPR=0.0371 | recall=0.5034 | token IoU=0.4807 | token FDR=0.0504 | ms=0.061
+single_n256_pi1_d1_g0.5 | aol | B=200 | IoU=0.2837 [0.2553, 0.3119] | FDR=0.0073 [0.0023, 0.0148] | FPR=0.0022 | recall=0.2846 | token IoU=0.2837 | token FDR=0.0073 | ms=5.392
+single_n256_pi1_d2_g0.5 | bayes_offline | B=200 | IoU=0.9271 [0.9210, 0.9331] | FDR=0.0622 [0.0554, 0.0681] | FPR=0.0685 | recall=0.9885 | token IoU=0.9271 | token FDR=0.0622 | ms=14.497
+single_n256_pi1_d2_g0.5 | bayes_online | B=200 | IoU=0.6543 [0.6433, 0.6658] | FDR=0.0299 [0.0260, 0.0340] | FPR=0.0209 | recall=0.6677 | token IoU=0.6543 | token FDR=0.0299 | ms=22.236
+single_n256_pi1_d2_g0.5 | wiser | B=200 | IoU=0.9114 [0.9040, 0.9191] | FDR=0.0769 [0.0693, 0.0845] | FPR=0.0862 | recall=0.9871 | token IoU=0.9114 | token FDR=0.0769 | ms=0.066
+single_n256_pi1_d2_g0.5 | aol | B=200 | IoU=0.8801 [0.8693, 0.8905] | FDR=0.0088 [0.0066, 0.0111] | FPR=0.0085 | recall=0.8878 | token IoU=0.8801 | token FDR=0.0088 | ms=5.419
+single_n1024_pi0.5_d2_g0.5 | bayes_offline | B=200 | IoU=0.8229 [0.8043, 0.8407] | FDR=0.0125 [0.0089, 0.0162] | FPR=0.0118 | recall=0.8329 | token IoU=0.4607 | token FDR=0.4940 | ms=78.413
+single_n1024_pi0.5_d2_g0.5 | bayes_online | B=200 | IoU=0.1992 [0.1880, 0.2103] | FDR=0.0175 [0.0132, 0.0229] | FPR=0.0036 | recall=0.1999 | token IoU=0.2017 | token FDR=0.4095 | ms=106.583
+single_n1024_pi0.5_d2_g0.5 | wiser | B=200 | IoU=0.5865 [0.5551, 0.6176] | FDR=0.0310 [0.0246, 0.0383] | FPR=0.0209 | recall=0.6004 | token IoU=0.3685 | token FDR=0.4911 | ms=0.182
+single_n1024_pi0.5_d2_g0.5 | aol | B=200 | IoU=0.3296 [0.3082, 0.3518] | FDR=0.0019 [0.0007, 0.0036] | FPR=0.0006 | recall=0.3299 | token IoU=0.2361 | token FDR=0.5139 | ms=24.613
+full_n256_pi0.5_d2_g0.5 | bayes_offline | B=200 | IoU=0.8748 [0.8494, 0.8992] | FDR=0.0000 [0.0000, 0.0000] | FPR=nan | recall=0.8748 | token IoU=0.4725 | token FDR=0.4838 | ms=14.966
+full_n256_pi0.5_d2_g0.5 | bayes_online | B=200 | IoU=0.2369 [0.2220, 0.2525] | FDR=0.0000 [0.0000, 0.0000] | FPR=nan | recall=0.2369 | token IoU=0.2275 | token FDR=0.4025 | ms=22.436
+full_n256_pi0.5_d2_g0.5 | wiser | B=200 | IoU=0.2680 [0.2406, 0.2966] | FDR=0.0000 [0.0000, 0.0000] | FPR=nan | recall=0.2680 | token IoU=0.2159 | token FDR=0.3424 | ms=0.066
+full_n256_pi0.5_d2_g0.5 | aol | B=200 | IoU=0.2056 [0.1868, 0.2252] | FDR=0.0000 [0.0000, 0.0000] | FPR=nan | recall=0.2056 | token IoU=0.1594 | token FDR=0.5137 | ms=5.464
+multiple_n256_pi0.5_d2_g0.5 | bayes_offline | B=200 | IoU=0.1991 [0.1659, 0.2322] | FDR=0.0591 [0.0428, 0.0772] | FPR=0.0552 | recall=0.2264 | token IoU=0.1450 | token FDR=0.2494 | ms=14.468
+multiple_n256_pi0.5_d2_g0.5 | bayes_online | B=200 | IoU=0.0539 [0.0440, 0.0643] | FDR=0.1421 [0.1090, 0.1799] | FPR=0.0137 | recall=0.0555 | token IoU=0.0566 | token FDR=0.3241 | ms=22.348
+multiple_n256_pi0.5_d2_g0.5 | wiser | B=200 | IoU=0.2179 [0.1867, 0.2523] | FDR=0.0589 [0.0457, 0.0712] | FPR=0.0347 | recall=0.2344 | token IoU=0.1579 | token FDR=0.2632 | ms=0.047
+multiple_n256_pi0.5_d2_g0.5 | aol | B=200 | IoU=0.0749 [0.0604, 0.0894] | FDR=0.0150 [0.0062, 0.0262] | FPR=0.0025 | recall=0.0754 | token IoU=0.0614 | token FDR=0.3557 | ms=5.418
+short_n256_pi0.5_d2_g0.5 | bayes_offline | B=200 | IoU=0.0970 [0.0769, 0.1172] | FDR=0.1492 [0.1216, 0.1801] | FPR=0.1194 | recall=0.1400 | token IoU=0.0675 | token FDR=0.2470 | ms=14.346
+short_n256_pi0.5_d2_g0.5 | bayes_online | B=200 | IoU=0.0180 [0.0131, 0.0242] | FDR=0.1402 [0.1030, 0.1800] | FPR=0.0106 | recall=0.0188 | token IoU=0.0179 | token FDR=0.2463 | ms=22.137
+short_n256_pi0.5_d2_g0.5 | wiser | B=200 | IoU=0.0271 [0.0173, 0.0383] | FDR=0.0611 [0.0402, 0.0838] | FPR=0.0266 | recall=0.0327 | token IoU=0.0214 | token FDR=0.0942 | ms=0.027
+short_n256_pi0.5_d2_g0.5 | aol | B=200 | IoU=0.0132 [0.0091, 0.0183] | FDR=0.1110 [0.0784, 0.1445] | FPR=0.0087 | recall=0.0140 | token IoU=0.0116 | token FDR=0.2542 | ms=5.373
+
+ALL-NULL CONTROLS
+null_n256_pi0_d0_g0.5 | bayes_offline | B=200 | IoU=1.0000 [1.0000, 1.0000] | FDR=0.0000 [0.0000, 0.0000] | FPR=0.0000 | recall=nan | token IoU=1.0000 | token FDR=0.0000 | ms=14.396
+null_n256_pi0_d0_g0.5 | bayes_online | B=200 | IoU=0.9800 [0.9600, 0.9950] | FDR=0.0200 [0.0050, 0.0400] | FPR=0.0003 | recall=nan | token IoU=0.9800 | token FDR=0.0200 | ms=22.146
+null_n256_pi0_d0_g0.5 | wiser | B=200 | IoU=0.9950 [0.9850, 1.0000] | FDR=0.0050 [0.0000, 0.0150] | FPR=0.0007 | recall=nan | token IoU=0.9950 | token FDR=0.0050 | ms=0.021
+null_n256_pi0_d0_g0.5 | aol | B=200 | IoU=1.0000 [1.0000, 1.0000] | FDR=0.0000 [0.0000, 0.0000] | FPR=0.0000 | recall=nan | token IoU=1.0000 | token FDR=0.0000 | ms=5.376
+null_n1024_pi0_d0_g0.5 | bayes_offline | B=200 | IoU=1.0000 [1.0000, 1.0000] | FDR=0.0000 [0.0000, 0.0000] | FPR=0.0000 | recall=nan | token IoU=1.0000 | token FDR=0.0000 | ms=78.648
+null_n1024_pi0_d0_g0.5 | bayes_online | B=200 | IoU=0.9950 [0.9850, 1.0000] | FDR=0.0050 [0.0000, 0.0150] | FPR=0.0000 | recall=nan | token IoU=0.9950 | token FDR=0.0050 | ms=107.233
+null_n1024_pi0_d0_g0.5 | wiser | B=200 | IoU=0.9850 [0.9650, 1.0000] | FDR=0.0150 [0.0000, 0.0350] | FPR=0.0012 | recall=nan | token IoU=0.9850 | token FDR=0.0150 | ms=0.030
+null_n1024_pi0_d0_g0.5 | aol | B=200 | IoU=1.0000 [1.0000, 1.0000] | FDR=0.0000 [0.0000, 0.0000] | FPR=0.0000 | recall=nan | token IoU=1.0000 | token FDR=0.0000 | ms=24.689
+
+All levels and uncertainties: summary.csv. Paired measurements: replicates.csv.
+Chosen parameters: calibration_selected.csv. Full search: calibration_candidates.csv.
+Calibration seeds/scenarios: calibration_sequences.csv. Figure data: figures/*.csv.

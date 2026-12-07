@@ -1,0 +1,15 @@
+Reference fixture provenance
+
+Source: https://github.com/XuandongZhao/llm-watermark-location/blob/87cab921dc5fcdef62ce3b6410a791d387780d2e/cpp_src/aligator.cpp
+License: MIT; see ../../THIRD_PARTY_NOTICES.txt.
+
+aligator_reference.csv contains green, forward, and reverse columns. It was
+generated from the pinned C++ source with only its pybind11 includes, namespace
+alias, and binding module removed, then compiled with c++ -O2 -std=c++11.
+No expert-update code was changed. Input length is 128, and zero-based entry i
+is 1 exactly when ((17*i + floor(i/5)) % 23) < 14. Both directions use sigma=0
+and B=1. NaNs mark positions lacking an awake expert. Output used precision 17.
+
+The test compares both directions to absolute tolerance 1e-14 and zero relative
+tolerance. Circular alignment is tested separately against an explicit sequence
+of rotations and forward/reverse averages.

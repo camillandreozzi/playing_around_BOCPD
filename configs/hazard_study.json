@@ -1,0 +1,10 @@
+{
+  "seed": 20261210,
+  "lengths": [256, 1024],
+  "gamma": 0.5,
+  "levels": [0.01, 0.05, 0.1, 0.2],
+  "primary_level": 0.05,
+  "batch_size": 16,
+  "calibration": {"null_replicates": 100, "signal_replicates": 216},
+  "validation": {"null_replicates": 200, "signal_replicates": 216}
+}

@@ -1,0 +1,260 @@
+{
+  "spec": {
+    "seed": 20261210,
+    "lengths": [
+      256,
+      1024
+    ],
+    "gamma": 0.5,
+    "levels": [
+      0.01,
+      0.05,
+      0.1,
+      0.2
+    ],
+    "primary_level": 0.05,
+    "batch_size": 16,
+    "calibration": {
+      "null_replicates": 100,
+      "signal_replicates": 216
+    },
+    "validation": {
+      "null_replicates": 200,
+      "signal_replicates": 216
+    }
+  },
+  "bayesian": {
+    "gamma": 0.5,
+    "a0": 1.0,
+    "b0": 1.0,
+    "omega": 0.5,
+    "hazard": 0.01,
+    "phi_min": 0.05,
+    "region_level": 0.05,
+    "cp_level": 0.05,
+    "quadrature_nodes": 64,
+    "weight_clip": 1e-06
+  },
+  "status": "complete",
+  "hazards": [
+    {
+      "family": "constant",
+      "mean": 16
+    },
+    {
+      "family": "constant",
+      "mean": 32
+    },
+    {
+      "family": "constant",
+      "mean": 64
+    },
+    {
+      "family": "constant",
+      "mean": 100
+    },
+    {
+      "family": "constant",
+      "mean": 128
+    },
+    {
+      "family": "constant",
+      "mean": 256
+    },
+    {
+      "family": "constant",
+      "mean": 512
+    },
+    {
+      "family": "constant",
+      "mean": 1024
+    },
+    {
+      "family": "minimum",
+      "mean": 32,
+      "minimum": 4
+    },
+    {
+      "family": "minimum",
+      "mean": 32,
+      "minimum": 8
+    },
+    {
+      "family": "minimum",
+      "mean": 32,
+      "minimum": 16
+    },
+    {
+      "family": "minimum",
+      "mean": 128,
+      "minimum": 4
+    },
+    {
+      "family": "minimum",
+      "mean": 128,
+      "minimum": 8
+    },
+    {
+      "family": "minimum",
+      "mean": 128,
+      "minimum": 16
+    },
+    {
+      "family": "minimum",
+      "mean": 512,
+      "minimum": 4
+    },
+    {
+      "family": "minimum",
+      "mean": 512,
+      "minimum": 8
+    },
+    {
+      "family": "minimum",
+      "mean": 512,
+      "minimum": 16
+    },
+    {
+      "family": "negative_binomial",
+      "mean": 32,
+      "shape": 2
+    },
+    {
+      "family": "negative_binomial",
+      "mean": 32,
+      "shape": 8
+    },
+    {
+      "family": "negative_binomial",
+      "mean": 128,
+      "shape": 2
+    },
+    {
+      "family": "negative_binomial",
+      "mean": 128,
+      "shape": 8
+    },
+    {
+      "family": "negative_binomial",
+      "mean": 512,
+      "shape": 2
+    },
+    {
+      "family": "negative_binomial",
+      "mean": 512,
+      "shape": 8
+    },
+    {
+      "family": "weibull",
+      "scale": 32,
+      "shape": 0.5
+    },
+    {
+      "family": "weibull",
+      "scale": 32,
+      "shape": 2
+    },
+    {
+      "family": "weibull",
+      "scale": 128,
+      "shape": 0.5
+    },
+    {
+      "family": "weibull",
+      "scale": 128,
+      "shape": 2
+    },
+    {
+      "family": "weibull",
+      "scale": 512,
+      "shape": 0.5
+    },
+    {
+      "family": "weibull",
+      "scale": 512,
+      "shape": 2
+    },
+    {
+      "family": "mixture",
+      "short_mean": 16,
+      "long_mean": 256,
+      "short_weight": 0.25
+    },
+    {
+      "family": "mixture",
+      "short_mean": 16,
+      "long_mean": 256,
+      "short_weight": 0.75
+    },
+    {
+      "family": "mixture",
+      "short_mean": 16,
+      "long_mean": 512,
+      "short_weight": 0.25
+    },
+    {
+      "family": "mixture",
+      "short_mean": 16,
+      "long_mean": 512,
+      "short_weight": 0.75
+    },
+    {
+      "family": "mixture",
+      "short_mean": 32,
+      "long_mean": 256,
+      "short_weight": 0.25
+    },
+    {
+      "family": "mixture",
+      "short_mean": 32,
+      "long_mean": 256,
+      "short_weight": 0.75
+    },
+    {
+      "family": "mixture",
+      "short_mean": 32,
+      "long_mean": 512,
+      "short_weight": 0.25
+    },
+    {
+      "family": "mixture",
+      "short_mean": 32,
+      "long_mean": 512,
+      "short_weight": 0.75
+    }
+  ],
+  "posterior_levels": [
+    0.001,
+    0.005,
+    0.01,
+    0.025,
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.5
+  ],
+  "source_sha256": {
+    "__init__.py": "63921be2d41479cd4a3326dcfa23f38c4b8fa39400ae0cc1c11f55e1a6e5433f",
+    "__main__.py": "6d8b7d7846a845059d7a3107143f11131f63c5511d669b44085b15ec5e3d2279",
+    "aligator.py": "74b8207bced591f653495d19b631ff47330848302bd72000fd9b43dd9772b061",
+    "bayes.py": "67bf5ba053eb083f4b2f8e762151e80640fac79c78d51b87797d934dd2039aa1",
+    "benchmark.py": "d6f2c1213598a29f9f9ccf819f45223ea775d96a738719a6166e47737892fdc9",
+    "calibration.py": "8cd2bd71ca2d7f22c0d51cef17a9452a7b5cf22c9c7efaec6d9af34010132f8d",
+    "cli.py": "3229066d196d6c48ac779847fa940422c8459c35472bacf2c45c26a0a1afdf6c",
+    "common.py": "33e55b9b20bca8dcbc5f7ea226ed4d5dc3fa134055b4303e5150e577bc04284c",
+    "evidence.py": "3eb0785c78c3762ca4ac341cd27718c1af33d8bb427396dec89931346d8d041d",
+    "hazard_study.py": "77f755d67fbd1e30b8b73a35011f674252997b4fc9444141c8dd847461745632",
+    "hazards.py": "9ed40b5052a67b1166ddce5363931945ccad887e5e434559afd61ff06041f048",
+    "metrics.py": "1bd9ce90ef73f393ea7dc50bc200fae298d3c8e89527530269ed1fd804b7977d",
+    "plotting.py": "5c73a93898f9ddca221fd59a22750c77dda7918379099dd925b3b551b4153171",
+    "simulation.py": "0cd59b6f0014d3b2d10c1e7aa952253cd918262d92455b7c95ff327599b9b401",
+    "wiser.py": "2dc1e80b797481185dde47336ca056edddaa4f4201a0792fdd86baf4df7ae6d5"
+  },
+  "selection_rule": "Within family/length/target maximize calibration signal IoU with signal FDR and null discovery probability <= target. Select one family at primary target using pooled validation IoU with both pooled errors <= primary target. Abstain if none feasible.",
+  "validation_ci": "95% document bootstrap conditional on calibration; validation selects the family and is not final test performance",
+  "initial_condition": "position zero begins a new regime; same convention for all duration models",
+  "elapsed_seconds": 31.26520183298271,
+  "selected_family": "constant",
+  "sequence_count": 1464
+}

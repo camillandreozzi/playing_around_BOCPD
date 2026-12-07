@@ -1,22 +1,106 @@
 {
   "seed": 20261207,
   "replicates": 200,
-  "levels": [0.01, 0.05, 0.1, 0.2],
+  "levels": [
+    0.01,
+    0.05,
+    0.1,
+    0.2
+  ],
   "cases": [
-    {"n": 256, "layout": "single", "prevalence": 0.25, "delta": 0.5},
-    {"n": 256, "layout": "single", "prevalence": 0.25, "delta": 1.0},
-    {"n": 256, "layout": "single", "prevalence": 0.25, "delta": 2.0},
-    {"n": 256, "layout": "single", "prevalence": 0.5, "delta": 0.5},
-    {"n": 256, "layout": "single", "prevalence": 0.5, "delta": 1.0},
-    {"n": 256, "layout": "single", "prevalence": 0.5, "delta": 2.0},
-    {"n": 256, "layout": "single", "prevalence": 1.0, "delta": 0.5},
-    {"n": 256, "layout": "single", "prevalence": 1.0, "delta": 1.0},
-    {"n": 256, "layout": "single", "prevalence": 1.0, "delta": 2.0},
-    {"n": 1024, "layout": "single", "prevalence": 0.5, "delta": 2.0},
-    {"n": 256, "layout": "null", "prevalence": 0.0, "delta": 0.0},
-    {"n": 1024, "layout": "null", "prevalence": 0.0, "delta": 0.0},
-    {"n": 256, "layout": "full", "prevalence": 0.5, "delta": 2.0},
-    {"n": 256, "layout": "multiple", "prevalence": 0.5, "delta": 2.0},
-    {"n": 256, "layout": "short", "prevalence": 0.5, "delta": 2.0}
-  ]
+    {
+      "n": 256,
+      "layout": "single",
+      "prevalence": 0.25,
+      "delta": 0.5
+    },
+    {
+      "n": 256,
+      "layout": "single",
+      "prevalence": 0.25,
+      "delta": 1.0
+    },
+    {
+      "n": 256,
+      "layout": "single",
+      "prevalence": 0.25,
+      "delta": 2.0
+    },
+    {
+      "n": 256,
+      "layout": "single",
+      "prevalence": 0.5,
+      "delta": 0.5
+    },
+    {
+      "n": 256,
+      "layout": "single",
+      "prevalence": 0.5,
+      "delta": 1.0
+    },
+    {
+      "n": 256,
+      "layout": "single",
+      "prevalence": 0.5,
+      "delta": 2.0
+    },
+    {
+      "n": 256,
+      "layout": "single",
+      "prevalence": 1.0,
+      "delta": 0.5
+    },
+    {
+      "n": 256,
+      "layout": "single",
+      "prevalence": 1.0,
+      "delta": 1.0
+    },
+    {
+      "n": 256,
+      "layout": "single",
+      "prevalence": 1.0,
+      "delta": 2.0
+    },
+    {
+      "n": 1024,
+      "layout": "single",
+      "prevalence": 0.5,
+      "delta": 2.0
+    },
+    {
+      "n": 256,
+      "layout": "null",
+      "prevalence": 0.0,
+      "delta": 0.0
+    },
+    {
+      "n": 1024,
+      "layout": "null",
+      "prevalence": 0.0,
+      "delta": 0.0
+    },
+    {
+      "n": 256,
+      "layout": "full",
+      "prevalence": 0.5,
+      "delta": 2.0
+    },
+    {
+      "n": 256,
+      "layout": "multiple",
+      "prevalence": 0.5,
+      "delta": 2.0
+    },
+    {
+      "n": 256,
+      "layout": "short",
+      "prevalence": 0.5,
+      "delta": 2.0
+    }
+  ],
+  "calibration": {
+    "null_replicates": 100,
+    "signal_replicates": 200
+  }
 }

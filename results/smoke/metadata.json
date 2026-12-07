@@ -24,7 +24,11 @@
       0.05,
       0.1,
       0.2
-    ]
+    ],
+    "calibration": {
+      "null_replicates": 10,
+      "signal_replicates": 20
+    }
   },
   "resolved_cases": [
     {
@@ -108,6 +112,20 @@
       "short_length": 16
     }
   ],
+  "calibration": {
+    "null_replicates": 10,
+    "signal_replicates": 20
+  },
+  "methods": [
+    "bayes_offline",
+    "bayes_online",
+    "wiser",
+    "aol"
+  ],
+  "causal_methods": [
+    "bayes_online"
+  ],
+  "example_level": 0.05,
   "bayesian": {
     "0.5": {
       "gamma": 0.5,
@@ -126,16 +144,36 @@
   "numpy": "2.4.4",
   "scipy": "1.17.1",
   "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
-  "git_revision": "86dcb68e8fd1e2b7354cdeffb4ea7004fd0d55fd",
+  "git_revision": "8431e07549b06df3574d00f1764c81127e86437c",
   "git_dirty": true,
+  "source_sha256": {
+    "__init__.py": "63921be2d41479cd4a3326dcfa23f38c4b8fa39400ae0cc1c11f55e1a6e5433f",
+    "__main__.py": "6d8b7d7846a845059d7a3107143f11131f63c5511d669b44085b15ec5e3d2279",
+    "aligator.py": "74b8207bced591f653495d19b631ff47330848302bd72000fd9b43dd9772b061",
+    "bayes.py": "67bf5ba053eb083f4b2f8e762151e80640fac79c78d51b87797d934dd2039aa1",
+    "benchmark.py": "822e3b000f709190375cfa880564c315403cde31ac3070de57f98e0d8a15aaaf",
+    "calibration.py": "b784f93bdab9fdab922c65b85296bf8c71931214808d571d376e18280512a615",
+    "cli.py": "20dc4803c0159d32aefd5ef80c2f929d4c2fbe65e2620d9da8fba3ee527be1e4",
+    "common.py": "33e55b9b20bca8dcbc5f7ea226ed4d5dc3fa134055b4303e5150e577bc04284c",
+    "evidence.py": "3eb0785c78c3762ca4ac341cd27718c1af33d8bb427396dec89931346d8d041d",
+    "metrics.py": "1bd9ce90ef73f393ea7dc50bc200fae298d3c8e89527530269ed1fd804b7977d",
+    "plotting.py": "5c73a93898f9ddca221fd59a22750c77dda7918379099dd925b3b551b4153171",
+    "simulation.py": "0cd59b6f0014d3b2d10c1e7aa952253cd918262d92455b7c95ff327599b9b401",
+    "wiser.py": "2dc1e80b797481185dde47336ca056edddaa4f4201a0792fdd86baf4df7ae6d5"
+  },
   "evidence_preparation_seconds": {
-    "0.5": 0.7892550409305841
+    "0.5": 0.7294037500396371
   },
   "status": "complete",
-  "oracle_fraction": "mean generating prevalence, not realized theta mean",
-  "timing": "inference only; shared evidence preparation reported separately; SPOT includes p-value conversion",
+  "timing": "inference only; shared evidence preparation and independent calibration reported separately",
   "ci": "95% percentile bootstrap of independent documents, 1000 resamples",
-  "spot_reference": "https://arxiv.org/html/2608.14906v2#A3",
-  "elapsed_seconds": 5.700370833044872,
+  "wiser_reference": "https://arxiv.org/html/2509.21160v2#A1",
+  "aol_reference": "https://github.com/XuandongZhao/llm-watermark-location/tree/87cab921dc5fcdef62ce3b6410a791d387780d2e",
+  "calibration_rule": "maximize mean non-null region IoU with non-null mean FDP and null Pr(any selection) <= target; abstain if needed",
+  "calibration_seconds": {
+    "n256_gamma0.5": 1.2133875000290573,
+    "n1024_gamma0.5": 6.096426125033759
+  },
+  "evaluation_seconds": 6.222600457957014,
   "rows": 800
 }

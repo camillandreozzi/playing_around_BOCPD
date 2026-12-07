@@ -2,10 +2,11 @@
 
 from .bayes import BayesianConfig, DetectionResult, OnlineDetector, detect_offline, detect_online
 from .simulation import SimulationConfig, simulate, randomized_pvalues
-from .spot import SpotConfig, detect_spot
+from .wiser import WiserConfig, detect_wiser
+from .aligator import AolConfig, aligator_scores, detect_aol
 
 __all__ = [
     "BayesianConfig", "DetectionResult", "OnlineDetector", "detect_offline",
     "detect_online", "SimulationConfig", "simulate", "randomized_pvalues",
-    "SpotConfig", "detect_spot",
+    "WiserConfig", "detect_wiser", "AolConfig", "detect_aol", "aligator_scores",
 ]

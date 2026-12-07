@@ -1,6 +1,7 @@
 """Static, exportable research figures and the numerical data behind them."""
 
 import csv
+import json
 from pathlib import Path
 
 import matplotlib
@@ -12,7 +13,7 @@ from .benchmark import METHODS, write_csv
 
 
 LABELS = {"bayes_offline": "Bayesian offline", "bayes_online": "Bayesian online",
-          "spot_estimated": "SPOT adapted: estimated", "spot_oracle": "SPOT adapted: oracle"}
+          "wiser": "WISER", "aol": "AOL (circular Aligator)"}
 COLORS = dict(zip(METHODS, ("#2166ac", "#b35806", "#6a51a3", "#238b45")))
 
 
@@ -57,14 +58,14 @@ def plot_examples(output, directory):
         axes[1].set_ylabel("Effective prevalence")
         axes[1].set_ylim(0, 1)
         axes[1].legend(fontsize=8, ncol=3)
-        fields = ("offline_selected", "online_selected", "spot_estimated", "spot_oracle")
+        fields = METHODS
         for j, (method, field) in enumerate(zip(METHODS, fields)):
             hits = x[data[field].astype(bool)]
             axes[2].scatter(hits, np.full(len(hits), j), marker="|", color=COLORS[method], s=70)
         axes[2].set_yticks(range(4), [LABELS[m] for m in METHODS])
         axes[2].set_ylim(-0.5, 3.5)
         axes[2].set_xlabel("Position (zero-based)")
-        axes[2].set_title("Selected positions at nominal level 0.05")
+        axes[2].set_title("Selected positions after independent calibration")
         _save(fig, directory, f"localization_n{n}")
         write_csv(directory / f"localization_n{n}.csv", [
             {"position": int(t), **{key: float(value[t]) for key, value in data.items()}} for t in x
@@ -110,7 +111,7 @@ def plot_tradeoffs(rows, directory):
         ax.set(title=case, xlabel="Empirical region FDR", ylabel="Mean region IoU", xlim=(-0.02, 1.02), ylim=(-0.02, 1.02))
         ax.grid(alpha=0.2)
     axes.flat[0].legend(fontsize=8)
-    fig.suptitle("Observed IoU–FDR tradeoffs; points = nominal levels 0.01, 0.05, 0.10, 0.20\nError bars: 95% bootstrap intervals")
+    fig.suptitle("Observed IoU–FDR tradeoffs; points = independently calibrated operating points\nError bars: 95% bootstrap intervals")
     _save(fig, directory, "iou_fdr")
     write_csv(directory / "iou_fdr.csv", chosen)
 
@@ -143,7 +144,7 @@ def plot_heatmaps(rows, directory):
                             ax.text(x, y, f"{values[y, x]:.2f}", ha="center", va="center",
                                     color="white" if values[y, x] < 0.6 else "black", fontsize=9)
             fig.colorbar(im, ax=axes[1, j], shrink=0.6)
-        fig.suptitle(f"Region recovery, n={int(n)}, nominal level 0.05 — mean over independent sequences")
+        fig.suptitle(f"Region recovery, n={int(n)}, calibration FDR target 0.05 — mean over independent sequences")
         _save(fig, directory, f"heatmaps_n{int(n)}")
         write_csv(directory / f"heatmaps_n{int(n)}.csv", group)
 
@@ -159,7 +160,7 @@ def plot_runtime_delay(rows, directory):
             ax.fill_between([r["n"] for r in group], [r["runtime_ms_low"] for r in group],
                             [r["runtime_ms_high"] for r in group], color=COLORS[method], alpha=0.2)
         ax.set(xlabel="Sequence length", ylabel="Mean inference time (ms, log scale)", yscale="log",
-               title="Inference time; shared evidence preparation reported separately")
+               title="Inference time; shared preparation and calibration reported separately")
         ax.legend(fontsize=8)
         ax.grid(alpha=0.2)
         _save(fig, directory, "runtime")

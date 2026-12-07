@@ -1,0 +1,174 @@
+{
+  "format_version": 1,
+  "study_seed": 20261210,
+  "primary_level": 0.05,
+  "family": "constant",
+  "bayesian": {
+    "gamma": 0.5,
+    "a0": 1.0,
+    "b0": 1.0,
+    "omega": 0.5,
+    "hazard": 0.01,
+    "phi_min": 0.05,
+    "region_level": 0.05,
+    "cp_level": 0.05,
+    "quadrature_nodes": 64,
+    "weight_clip": 1e-06
+  },
+  "choices": [
+    {
+      "n": 256,
+      "gamma": 0.5,
+      "method": "bayes_online",
+      "candidate": 30,
+      "parameters": {
+        "hazard": {
+          "family": "constant",
+          "mean": 100
+        },
+        "level": 0.01
+      },
+      "signal_iou": 0.029198018104339758,
+      "signal_fdr": 0.009566896577487079,
+      "null_fdr": 0.0,
+      "level": 0.01
+    },
+    {
+      "n": 256,
+      "gamma": 0.5,
+      "method": "bayes_online",
+      "candidate": 49,
+      "parameters": {
+        "hazard": {
+          "family": "constant",
+          "mean": 256
+        },
+        "level": 0.025
+      },
+      "signal_iou": 0.0971194005426299,
+      "signal_fdr": 0.0489829295483227,
+      "null_fdr": 0.0,
+      "level": 0.05
+    },
+    {
+      "n": 256,
+      "gamma": 0.5,
+      "method": "bayes_online",
+      "candidate": 67,
+      "parameters": {
+        "hazard": {
+          "family": "constant",
+          "mean": 1024
+        },
+        "level": 0.025
+      },
+      "signal_iou": 0.13944073956780087,
+      "signal_fdr": 0.08412487756662924,
+      "null_fdr": 0.0,
+      "level": 0.1
+    },
+    {
+      "n": 256,
+      "gamma": 0.5,
+      "method": "bayes_online",
+      "candidate": 70,
+      "parameters": {
+        "hazard": {
+          "family": "constant",
+          "mean": 1024
+        },
+        "level": 0.2
+      },
+      "signal_iou": 0.24247870935164226,
+      "signal_fdr": 0.17946208346617898,
+      "null_fdr": 0.17,
+      "level": 0.2
+    },
+    {
+      "n": 1024,
+      "gamma": 0.5,
+      "method": "bayes_online",
+      "candidate": 21,
+      "parameters": {
+        "hazard": {
+          "family": "constant",
+          "mean": 64
+        },
+        "level": 0.01
+      },
+      "signal_iou": 0.0033403869897705944,
+      "signal_fdr": 0.009369488536155202,
+      "null_fdr": 0.0,
+      "level": 0.01
+    },
+    {
+      "n": 1024,
+      "gamma": 0.5,
+      "method": "bayes_online",
+      "candidate": 65,
+      "parameters": {
+        "hazard": {
+          "family": "constant",
+          "mean": 1024
+        },
+        "level": 0.005
+      },
+      "signal_iou": 0.11783335649482865,
+      "signal_fdr": 0.04704539267068954,
+      "null_fdr": 0.0,
+      "level": 0.05
+    },
+    {
+      "n": 1024,
+      "gamma": 0.5,
+      "method": "bayes_online",
+      "candidate": 50,
+      "parameters": {
+        "hazard": {
+          "family": "constant",
+          "mean": 256
+        },
+        "level": 0.05
+      },
+      "signal_iou": 0.21052094729852563,
+      "signal_fdr": 0.08871754502539148,
+      "null_fdr": 0.09,
+      "level": 0.1
+    },
+    {
+      "n": 1024,
+      "gamma": 0.5,
+      "method": "bayes_online",
+      "candidate": 69,
+      "parameters": {
+        "hazard": {
+          "family": "constant",
+          "mean": 1024
+        },
+        "level": 0.1
+      },
+      "signal_iou": 0.37205114732451133,
+      "signal_fdr": 0.16394622421917368,
+      "null_fdr": 0.15,
+      "level": 0.2
+    }
+  ],
+  "source_sha256": {
+    "__init__.py": "63921be2d41479cd4a3326dcfa23f38c4b8fa39400ae0cc1c11f55e1a6e5433f",
+    "__main__.py": "6d8b7d7846a845059d7a3107143f11131f63c5511d669b44085b15ec5e3d2279",
+    "aligator.py": "74b8207bced591f653495d19b631ff47330848302bd72000fd9b43dd9772b061",
+    "bayes.py": "67bf5ba053eb083f4b2f8e762151e80640fac79c78d51b87797d934dd2039aa1",
+    "benchmark.py": "d6f2c1213598a29f9f9ccf819f45223ea775d96a738719a6166e47737892fdc9",
+    "calibration.py": "8cd2bd71ca2d7f22c0d51cef17a9452a7b5cf22c9c7efaec6d9af34010132f8d",
+    "cli.py": "3229066d196d6c48ac779847fa940422c8459c35472bacf2c45c26a0a1afdf6c",
+    "common.py": "33e55b9b20bca8dcbc5f7ea226ed4d5dc3fa134055b4303e5150e577bc04284c",
+    "evidence.py": "3eb0785c78c3762ca4ac341cd27718c1af33d8bb427396dec89931346d8d041d",
+    "hazard_study.py": "77f755d67fbd1e30b8b73a35011f674252997b4fc9444141c8dd847461745632",
+    "hazards.py": "9ed40b5052a67b1166ddce5363931945ccad887e5e434559afd61ff06041f048",
+    "metrics.py": "1bd9ce90ef73f393ea7dc50bc200fae298d3c8e89527530269ed1fd804b7977d",
+    "plotting.py": "5c73a93898f9ddca221fd59a22750c77dda7918379099dd925b3b551b4153171",
+    "simulation.py": "0cd59b6f0014d3b2d10c1e7aa952253cd918262d92455b7c95ff327599b9b401",
+    "wiser.py": "2dc1e80b797481185dde47336ca056edddaa4f4201a0792fdd86baf4df7ae6d5"
+  },
+  "selection_rule": "Within family/length/target maximize calibration signal IoU with signal FDR and null discovery probability <= target. Select one family at primary target using pooled validation IoU with both pooled errors <= primary target. Abstain if none feasible."
+}

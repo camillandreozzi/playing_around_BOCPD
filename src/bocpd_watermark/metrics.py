@@ -17,6 +17,7 @@ def mask_metrics(selected, truth):
         "iou": tp / (tp + fp + fn) if tp + fp + fn else 1.0,
         "fdp": fp / max(tp + fp, 1),
         "recall": tp / (tp + fn) if tp + fn else np.nan,
+        "fpr": fp / np.sum(~truth) if np.any(~truth) else np.nan,
     }
 
 

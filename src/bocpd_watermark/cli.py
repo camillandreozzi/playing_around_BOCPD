@@ -14,7 +14,14 @@ def main():
     run.add_argument("--replicates", type=int)
     plot = sub.add_parser("plot", help="regenerate figures from saved results")
     plot.add_argument("--output", type=Path, required=True)
+    study = sub.add_parser("hazard-study", help="calibrate and validate online duration families")
+    study.add_argument("--config", type=Path, required=True)
+    study.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
+    if args.command == "hazard-study":
+        from .hazard_study import run_hazard_study
+        run_hazard_study(json.loads(args.config.read_text()), args.output)
+        return
     if args.command == "run":
         spec = json.loads(args.config.read_text())
         if args.replicates is not None:

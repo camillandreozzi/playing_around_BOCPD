@@ -1,0 +1,211 @@
+Input:
+    tokens = (t₁, ..., tₙ)      Mixed-source token stream
+    K                         Secret watermark key
+    Score                     Watermark-specific scoring function
+    F₀                        Null distribution of token scores
+    τ                         LAWS screening threshold
+    H(r)                      Run-length-dependent hazard
+    a₀, b₀                    Beta prior parameters
+    ω                         Prior probability of a null regime
+    φ_min                     Minimum effective watermark prevalence
+    α_region                  Regional posterior error threshold
+    α_CP                      Change-point posterior error threshold
+
+
+procedure PREDICTIVE(X, posterior)
+
+    q(φ) = τ + (1 - τ)φ
+
+    return ∫ q(φ)^X * (1 - q(φ))^(1-X)
+             posterior(dφ)
+
+end procedure
+
+
+procedure BAYESIAN_UPDATE(X, posterior)
+
+    q(φ) = τ + (1 - τ)φ
+
+    L(φ) = q(φ)^X * (1 - q(φ))^(1-X)
+
+    return L(φ) posterior(dφ) /
+           PREDICTIVE(X, posterior)
+
+end procedure
+
+
+procedure BAYESIAN_ONLINE_CHANGEPOINT(tokens, K)
+
+    prior(φ) = ωδ₀ + (1 - ω)Beta(a₀, b₀)
+
+    # Boundary condition: first observed token
+
+    Y[1] = Score(tokens, 1, K)
+    p[1] = NullTailPValue(Y[1], F₀)
+    X[1] = Indicator(p[1] ≤ τ)
+
+    R[1,1] = 1
+
+    posterior[1,1] = BAYESIAN_UPDATE(X[1], prior)
+
+    φ_hat[1] = PosteriorMean(posterior[1,1])
+
+    P_WM[1] =
+        PosteriorProb(φ > φ_min | posterior[1,1])
+
+    P_CP[1] = Undefined
+
+    detected_positions = []
+    detected_changepoints = []
+
+    if P_WM[1] ≥ 1 - α_region then
+        detected_positions.append(1)
+    end if
+
+
+    for s = 2, ..., n do
+
+        # Predictive prevalence before observing token s
+
+        φ_pred[s] = 0
+
+        for r = 1, ..., s-1 do
+
+            φ_pred[s] += R[s-1,r] *
+                ((1 - H(r)) *
+                 PosteriorMean(posterior[s-1,r])
+                 + H(r) * PriorMean(prior))
+
+        end for
+
+
+        # Predictable LAWS odds weight
+
+        φ_clip = Clip(φ_pred[s], ν, 1 - ν)
+        w[s] = φ_clip / (1 - φ_clip)
+
+
+        # Observe and score the next token
+
+        Y[s] = Score(tokens, s, K)
+        p[s] = NullTailPValue(Y[s], F₀)
+        X[s] = Indicator(p[s] ≤ τ)
+
+        p_weighted[s] = p[s] / w[s]
+
+
+        # Predictive likelihood under a new regime
+
+        m₀ = PREDICTIVE(X[s], prior)
+
+        R_new = zeros(s)
+
+
+        for r = 1, ..., s-1 do
+
+            # Predictive likelihood under continuation
+
+            m_r = PREDICTIVE(
+                      X[s], posterior[s-1,r]
+                  )
+
+
+            # Growth transition: r → r+1
+
+            R_new[r+1] =
+                R[s-1,r] * (1 - H(r)) * m_r
+
+
+            # Change-point transition: r → 1
+
+            R_new[1] +=
+                R[s-1,r] * H(r) * m₀
+
+
+            # Update continuing regime posterior
+
+            posterior[s,r+1] =
+                BAYESIAN_UPDATE(
+                    X[s], posterior[s-1,r]
+                )
+
+        end for
+
+
+        # Initialize the new regime posterior
+
+        posterior[s,1] =
+            BAYESIAN_UPDATE(X[s], prior)
+
+
+        # Normalize run-length distribution
+
+        R[s,:] = R_new / sum(R_new)
+
+
+        # Posterior effective watermark prevalence
+
+        φ_hat[s] = sum over r = 1, ..., s of
+                       R[s,r] *
+                       PosteriorMean(posterior[s,r])
+
+
+        # Posterior probability of watermark evidence
+
+        P_WM[s] = sum over r = 1, ..., s of
+                      R[s,r] *
+                      PosteriorProb(
+                          φ > φ_min | posterior[s,r]
+                      )
+
+
+        # Immediate change-point posterior
+
+        P_CP[s] = R[s,1]
+
+
+        # Most probable beginning of current regime
+
+        r_hat[s] = argmax_r R[s,r]
+
+        c_hat[s] = s - r_hat[s] + 1
+
+
+        # Adaptive causal spatial kernel
+
+        for j = 1, ..., s do
+
+            K_adaptive[s,j] =
+                sum over r = s-j+1, ..., s of R[s,r]
+
+        end for
+
+
+        # Sequential posterior decisions
+
+        if P_WM[s] ≥ 1 - α_region then
+            detected_positions.append(s)
+        end if
+
+        if P_CP[s] ≥ 1 - α_CP then
+            detected_changepoints.append(s)
+        end if
+
+    end for
+
+
+    detected_segments =
+        ConnectConsecutive(detected_positions)
+
+    return detected_segments,
+           detected_positions,
+           detected_changepoints,
+           φ_hat,
+           P_WM,
+           P_CP,
+           R,
+           c_hat,
+           K_adaptive,
+           p_weighted
+
+end procedure

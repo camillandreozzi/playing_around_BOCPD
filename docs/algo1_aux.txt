@@ -1,0 +1,23 @@
+Input:
+    l[1:n]    Posterior null probabilities
+    α         Bayesian FDR target
+
+procedure BAYESIAN_FDR(l, α)
+
+    l_sorted, idx = SortAscending(l)
+
+    k = 0
+
+    for j = 1, ..., n do
+
+        BFDR = sum(l_sorted[1:j]) / j
+
+        if BFDR ≤ α then
+            k = j
+        end if
+
+    end for
+
+    return idx[1:k]
+
+end procedure

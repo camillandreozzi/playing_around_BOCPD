@@ -1,0 +1,59 @@
+SOFT RED–GREEN WATERMARK LOCALIZATION — NUMERICAL SUMMARY
+Region truth: positions within generating regions; token truth: realized watermark survival.
+FDR = mean replicate FDP; mFDR is pooled FP / pooled discoveries.
+IoU(empty, empty)=1. All-null cases are listed separately; null recall is undefined.
+Intervals shown below are 95% percentile bootstrap intervals over independent sequences.
+SPOT is adapted to randomized binary evidence; its fallback can select without passing its criterion.
+Bayesian levels and SPOT levels are not guarantees of equal achieved FDR.
+Runtime excludes shared evidence-table preparation, simulation, metrics and plotting.
+Online delay is conditional on detection, averaged within each document before aggregation.
+Only the online method's delay measures causal detection latency.
+
+PRIMARY OPERATING LEVEL: 0.05
+
+REGION EXPERIMENTS
+full_n256_pi0.5_d2_g0.5 | bayes_offline | B=5 | IoU=0.9672 [0.9016, 1.0000] | FDR=0.0000 [0.0000, 0.0000] | recall=0.9672 | token IoU=0.4680 | token FDR=0.5252 | ms=14.228
+full_n256_pi0.5_d2_g0.5 | bayes_online | B=5 | IoU=0.1648 [0.1281, 0.2328] | FDR=0.0000 [0.0000, 0.0000] | recall=0.1648 | token IoU=0.1635 | token FDR=0.4459 | ms=21.000
+full_n256_pi0.5_d2_g0.5 | spot_estimated | B=5 | IoU=0.0047 [0.0023, 0.0070] | FDR=0.0000 [0.0000, 0.0000] | recall=0.0047 | token IoU=0.0049 | token FDR=0.3000 | ms=0.048
+full_n256_pi0.5_d2_g0.5 | spot_oracle | B=5 | IoU=0.0047 [0.0023, 0.0070] | FDR=0.0000 [0.0000, 0.0000] | recall=0.0047 | token IoU=0.0049 | token FDR=0.3000 | ms=0.044
+single_n256_pi0.5_d2_g0.5 | bayes_offline | B=5 | IoU=0.5721 [0.2828, 0.7766] | FDR=0.0217 [0.0000, 0.0650] | recall=0.5875 | token IoU=0.3328 | token FDR=0.4122 | ms=14.165
+single_n256_pi0.5_d2_g0.5 | bayes_online | B=5 | IoU=0.0960 [0.0437, 0.1601] | FDR=0.0364 [0.0000, 0.1091] | recall=0.0969 | token IoU=0.1332 | token FDR=0.3277 | ms=20.747
+single_n256_pi0.5_d2_g0.5 | spot_estimated | B=5 | IoU=0.0047 [0.0016, 0.0078] | FDR=0.2000 [0.0000, 0.4000] | recall=0.0047 | token IoU=0.0063 | token FDR=0.3000 | ms=0.046
+single_n256_pi0.5_d2_g0.5 | spot_oracle | B=5 | IoU=0.0047 [0.0016, 0.0078] | FDR=0.2000 [0.0000, 0.4000] | recall=0.0047 | token IoU=0.0063 | token FDR=0.3000 | ms=0.042
+multiple_n256_pi0.5_d2_g0.5 | bayes_offline | B=5 | IoU=0.2368 [0.0375, 0.4362] | FDR=0.0932 [0.0000, 0.2479] | recall=0.3016 | token IoU=0.1590 | token FDR=0.3301 | ms=14.653
+multiple_n256_pi0.5_d2_g0.5 | bayes_online | B=5 | IoU=0.0373 [0.0109, 0.0638] | FDR=0.1556 [0.0222, 0.3333] | recall=0.0375 | token IoU=0.0535 | token FDR=0.2933 | ms=21.855
+multiple_n256_pi0.5_d2_g0.5 | spot_estimated | B=5 | IoU=0.0031 [0.0000, 0.0062] | FDR=0.7333 [0.4000, 1.0000] | recall=0.0031 | token IoU=0.0000 | token FDR=1.0000 | ms=0.048
+multiple_n256_pi0.5_d2_g0.5 | spot_oracle | B=5 | IoU=0.0031 [0.0000, 0.0062] | FDR=0.7333 [0.3333, 1.0000] | recall=0.0031 | token IoU=0.0000 | token FDR=1.0000 | ms=0.049
+short_n256_pi0.5_d2_g0.5 | bayes_offline | B=5 | IoU=0.0422 [0.0000, 0.1265] | FDR=0.0760 [0.0000, 0.2280] | recall=0.0484 | token IoU=0.0417 | token FDR=0.1200 | ms=14.185
+short_n256_pi0.5_d2_g0.5 | bayes_online | B=5 | IoU=0.0105 [0.0000, 0.0316] | FDR=0.0833 [0.0000, 0.2500] | recall=0.0109 | token IoU=0.0080 | token FDR=0.1500 | ms=20.743
+short_n256_pi0.5_d2_g0.5 | spot_estimated | B=5 | IoU=0.0047 [0.0016, 0.0078] | FDR=0.6000 [0.3000, 0.9000] | recall=0.0047 | token IoU=0.0093 | token FDR=0.6000 | ms=0.047
+short_n256_pi0.5_d2_g0.5 | spot_oracle | B=5 | IoU=0.0047 [0.0016, 0.0078] | FDR=0.6000 [0.3000, 0.9000] | recall=0.0047 | token IoU=0.0093 | token FDR=0.6000 | ms=0.043
+full_n1024_pi0.5_d2_g0.5 | bayes_offline | B=5 | IoU=0.9898 [0.9695, 1.0000] | FDR=0.0000 [0.0000, 0.0000] | recall=0.9898 | token IoU=0.4993 | token FDR=0.4985 | ms=79.657
+full_n1024_pi0.5_d2_g0.5 | bayes_online | B=5 | IoU=0.2492 [0.2068, 0.2916] | FDR=0.0000 [0.0000, 0.0000] | recall=0.2492 | token IoU=0.2398 | token FDR=0.4154 | ms=101.589
+full_n1024_pi0.5_d2_g0.5 | spot_estimated | B=5 | IoU=0.0023 [0.0008, 0.0039] | FDR=0.0000 [0.0000, 0.0000] | recall=0.0023 | token IoU=0.0027 | token FDR=0.3467 | ms=0.071
+full_n1024_pi0.5_d2_g0.5 | spot_oracle | B=5 | IoU=0.0023 [0.0010, 0.0039] | FDR=0.0000 [0.0000, 0.0000] | recall=0.0023 | token IoU=0.0027 | token FDR=0.3467 | ms=0.066
+single_n1024_pi0.5_d2_g0.5 | bayes_offline | B=5 | IoU=0.8837 [0.8194, 0.9459] | FDR=0.0291 [0.0037, 0.0632] | recall=0.9074 | token IoU=0.4607 | token FDR=0.5193 | ms=77.286
+single_n1024_pi0.5_d2_g0.5 | bayes_online | B=5 | IoU=0.2085 [0.1698, 0.2455] | FDR=0.0308 [0.0020, 0.0776] | recall=0.2094 | token IoU=0.2084 | token FDR=0.4335 | ms=103.829
+single_n1024_pi0.5_d2_g0.5 | spot_estimated | B=5 | IoU=0.0020 [0.0008, 0.0031] | FDR=0.1000 [0.0000, 0.3000] | recall=0.0020 | token IoU=0.0024 | token FDR=0.4000 | ms=0.069
+single_n1024_pi0.5_d2_g0.5 | spot_oracle | B=5 | IoU=0.0020 [0.0008, 0.0031] | FDR=0.1000 [0.0000, 0.3000] | recall=0.0020 | token IoU=0.0024 | token FDR=0.4000 | ms=0.064
+multiple_n1024_pi0.5_d2_g0.5 | bayes_offline | B=5 | IoU=0.7648 [0.6687, 0.8616] | FDR=0.0485 [0.0000, 0.1213] | recall=0.7992 | token IoU=0.4236 | token FDR=0.5268 | ms=81.200
+multiple_n1024_pi0.5_d2_g0.5 | bayes_online | B=5 | IoU=0.1475 [0.1057, 0.1798] | FDR=0.0042 [0.0000, 0.0125] | recall=0.1477 | token IoU=0.1604 | token FDR=0.3717 | ms=103.983
+multiple_n1024_pi0.5_d2_g0.5 | spot_estimated | B=5 | IoU=0.0020 [0.0004, 0.0039] | FDR=0.0000 [0.0000, 0.0000] | recall=0.0020 | token IoU=0.0017 | token FDR=0.4667 | ms=0.071
+multiple_n1024_pi0.5_d2_g0.5 | spot_oracle | B=5 | IoU=0.0020 [0.0004, 0.0039] | FDR=0.0000 [0.0000, 0.0000] | recall=0.0020 | token IoU=0.0017 | token FDR=0.4667 | ms=0.067
+short_n1024_pi0.5_d2_g0.5 | bayes_offline | B=5 | IoU=0.1823 [0.0628, 0.3005] | FDR=0.3625 [0.1720, 0.4802] | recall=0.2516 | token IoU=0.1317 | token FDR=0.5620 | ms=78.742
+short_n1024_pi0.5_d2_g0.5 | bayes_online | B=5 | IoU=0.0243 [0.0151, 0.0336] | FDR=0.2905 [0.2537, 0.3273] | recall=0.0246 | token IoU=0.0345 | token FDR=0.4706 | ms=105.153
+short_n1024_pi0.5_d2_g0.5 | spot_estimated | B=5 | IoU=0.0020 [0.0008, 0.0031] | FDR=0.1667 [0.0000, 0.3667] | recall=0.0020 | token IoU=0.0030 | token FDR=0.2333 | ms=0.070
+short_n1024_pi0.5_d2_g0.5 | spot_oracle | B=5 | IoU=0.0020 [0.0008, 0.0031] | FDR=0.1667 [0.0000, 0.3667] | recall=0.0020 | token IoU=0.0030 | token FDR=0.2333 | ms=0.065
+
+ALL-NULL CONTROLS
+null_n256_pi0_d0_g0.5 | bayes_offline | B=5 | IoU=1.0000 [1.0000, 1.0000] | FDR=0.0000 [0.0000, 0.0000] | recall=nan | token IoU=1.0000 | token FDR=0.0000 | ms=14.952
+null_n256_pi0_d0_g0.5 | bayes_online | B=5 | IoU=1.0000 [1.0000, 1.0000] | FDR=0.0000 [0.0000, 0.0000] | recall=nan | token IoU=1.0000 | token FDR=0.0000 | ms=22.493
+null_n256_pi0_d0_g0.5 | spot_estimated | B=5 | IoU=0.0000 [0.0000, 0.0000] | FDR=1.0000 [1.0000, 1.0000] | recall=nan | token IoU=0.0000 | token FDR=1.0000 | ms=0.070
+null_n256_pi0_d0_g0.5 | spot_oracle | B=5 | IoU=0.0000 [0.0000, 0.0000] | FDR=1.0000 [1.0000, 1.0000] | recall=nan | token IoU=0.0000 | token FDR=1.0000 | ms=0.061
+null_n1024_pi0_d0_g0.5 | bayes_offline | B=5 | IoU=1.0000 [1.0000, 1.0000] | FDR=0.0000 [0.0000, 0.0000] | recall=nan | token IoU=1.0000 | token FDR=0.0000 | ms=79.447
+null_n1024_pi0_d0_g0.5 | bayes_online | B=5 | IoU=1.0000 [1.0000, 1.0000] | FDR=0.0000 [0.0000, 0.0000] | recall=nan | token IoU=1.0000 | token FDR=0.0000 | ms=107.938
+null_n1024_pi0_d0_g0.5 | spot_estimated | B=5 | IoU=0.2000 [0.0000, 0.6000] | FDR=0.8000 [0.4000, 1.0000] | recall=nan | token IoU=0.2000 | token FDR=0.8000 | ms=0.074
+null_n1024_pi0_d0_g0.5 | spot_oracle | B=5 | IoU=0.2000 [0.0000, 0.6000] | FDR=0.8000 [0.4000, 1.0000] | recall=nan | token IoU=0.2000 | token FDR=0.8000 | ms=0.065
+
+Full levels, uncertainty intervals, mFDR, delays, misses, fraction errors and fallback rates: summary.csv.
+Paired document-level measurements: replicates.csv. Figure data: figures/*.csv.

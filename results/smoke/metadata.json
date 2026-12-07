@@ -1,0 +1,141 @@
+{
+  "spec": {
+    "seed": 20261207,
+    "replicates": 5,
+    "lengths": [
+      256,
+      1024
+    ],
+    "layouts": [
+      "null",
+      "full",
+      "single",
+      "multiple",
+      "short"
+    ],
+    "prevalences": [
+      0.5
+    ],
+    "deltas": [
+      2.0
+    ],
+    "levels": [
+      0.01,
+      0.05,
+      0.1,
+      0.2
+    ]
+  },
+  "resolved_cases": [
+    {
+      "n": 256,
+      "layout": "null",
+      "prevalence": 0,
+      "delta": 0,
+      "gamma": 0.5,
+      "short_length": 16
+    },
+    {
+      "n": 256,
+      "layout": "full",
+      "prevalence": 0.5,
+      "delta": 2.0,
+      "gamma": 0.5,
+      "short_length": 16
+    },
+    {
+      "n": 256,
+      "layout": "single",
+      "prevalence": 0.5,
+      "delta": 2.0,
+      "gamma": 0.5,
+      "short_length": 16
+    },
+    {
+      "n": 256,
+      "layout": "multiple",
+      "prevalence": 0.5,
+      "delta": 2.0,
+      "gamma": 0.5,
+      "short_length": 16
+    },
+    {
+      "n": 256,
+      "layout": "short",
+      "prevalence": 0.5,
+      "delta": 2.0,
+      "gamma": 0.5,
+      "short_length": 16
+    },
+    {
+      "n": 1024,
+      "layout": "null",
+      "prevalence": 0,
+      "delta": 0,
+      "gamma": 0.5,
+      "short_length": 16
+    },
+    {
+      "n": 1024,
+      "layout": "full",
+      "prevalence": 0.5,
+      "delta": 2.0,
+      "gamma": 0.5,
+      "short_length": 16
+    },
+    {
+      "n": 1024,
+      "layout": "single",
+      "prevalence": 0.5,
+      "delta": 2.0,
+      "gamma": 0.5,
+      "short_length": 16
+    },
+    {
+      "n": 1024,
+      "layout": "multiple",
+      "prevalence": 0.5,
+      "delta": 2.0,
+      "gamma": 0.5,
+      "short_length": 16
+    },
+    {
+      "n": 1024,
+      "layout": "short",
+      "prevalence": 0.5,
+      "delta": 2.0,
+      "gamma": 0.5,
+      "short_length": 16
+    }
+  ],
+  "bayesian": {
+    "0.5": {
+      "gamma": 0.5,
+      "a0": 1.0,
+      "b0": 1.0,
+      "omega": 0.5,
+      "hazard": 0.01,
+      "phi_min": 0.05,
+      "region_level": 0.05,
+      "cp_level": 0.05,
+      "quadrature_nodes": 64,
+      "weight_clip": 1e-06
+    }
+  },
+  "python": "3.14.3 (v3.14.3:323c59a5e34, Feb  3 2026, 11:41:37) [Clang 16.0.0 (clang-1600.0.26.6)]",
+  "numpy": "2.4.4",
+  "scipy": "1.17.1",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "git_revision": "86dcb68e8fd1e2b7354cdeffb4ea7004fd0d55fd",
+  "git_dirty": true,
+  "evidence_preparation_seconds": {
+    "0.5": 0.7892550409305841
+  },
+  "status": "complete",
+  "oracle_fraction": "mean generating prevalence, not realized theta mean",
+  "timing": "inference only; shared evidence preparation reported separately; SPOT includes p-value conversion",
+  "ci": "95% percentile bootstrap of independent documents, 1000 resamples",
+  "spot_reference": "https://arxiv.org/html/2608.14906v2#A3",
+  "elapsed_seconds": 5.700370833044872,
+  "rows": 800
+}

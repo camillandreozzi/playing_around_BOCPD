@@ -1,0 +1,269 @@
+{
+  "spec": {
+    "seed": 20261207,
+    "replicates": 200,
+    "levels": [
+      0.01,
+      0.05,
+      0.1,
+      0.2
+    ],
+    "cases": [
+      {
+        "n": 256,
+        "layout": "single",
+        "prevalence": 0.25,
+        "delta": 0.5
+      },
+      {
+        "n": 256,
+        "layout": "single",
+        "prevalence": 0.25,
+        "delta": 1.0
+      },
+      {
+        "n": 256,
+        "layout": "single",
+        "prevalence": 0.25,
+        "delta": 2.0
+      },
+      {
+        "n": 256,
+        "layout": "single",
+        "prevalence": 0.5,
+        "delta": 0.5
+      },
+      {
+        "n": 256,
+        "layout": "single",
+        "prevalence": 0.5,
+        "delta": 1.0
+      },
+      {
+        "n": 256,
+        "layout": "single",
+        "prevalence": 0.5,
+        "delta": 2.0
+      },
+      {
+        "n": 256,
+        "layout": "single",
+        "prevalence": 1.0,
+        "delta": 0.5
+      },
+      {
+        "n": 256,
+        "layout": "single",
+        "prevalence": 1.0,
+        "delta": 1.0
+      },
+      {
+        "n": 256,
+        "layout": "single",
+        "prevalence": 1.0,
+        "delta": 2.0
+      },
+      {
+        "n": 1024,
+        "layout": "single",
+        "prevalence": 0.5,
+        "delta": 2.0
+      },
+      {
+        "n": 256,
+        "layout": "null",
+        "prevalence": 0.0,
+        "delta": 0.0
+      },
+      {
+        "n": 1024,
+        "layout": "null",
+        "prevalence": 0.0,
+        "delta": 0.0
+      },
+      {
+        "n": 256,
+        "layout": "full",
+        "prevalence": 0.5,
+        "delta": 2.0
+      },
+      {
+        "n": 256,
+        "layout": "multiple",
+        "prevalence": 0.5,
+        "delta": 2.0
+      },
+      {
+        "n": 256,
+        "layout": "short",
+        "prevalence": 0.5,
+        "delta": 2.0
+      }
+    ]
+  },
+  "resolved_cases": [
+    {
+      "n": 256,
+      "layout": "single",
+      "prevalence": 0.25,
+      "delta": 0.5,
+      "gamma": 0.5,
+      "short_length": 16
+    },
+    {
+      "n": 256,
+      "layout": "single",
+      "prevalence": 0.25,
+      "delta": 1.0,
+      "gamma": 0.5,
+      "short_length": 16
+    },
+    {
+      "n": 256,
+      "layout": "single",
+      "prevalence": 0.25,
+      "delta": 2.0,
+      "gamma": 0.5,
+      "short_length": 16
+    },
+    {
+      "n": 256,
+      "layout": "single",
+      "prevalence": 0.5,
+      "delta": 0.5,
+      "gamma": 0.5,
+      "short_length": 16
+    },
+    {
+      "n": 256,
+      "layout": "single",
+      "prevalence": 0.5,
+      "delta": 1.0,
+      "gamma": 0.5,
+      "short_length": 16
+    },
+    {
+      "n": 256,
+      "layout": "single",
+      "prevalence": 0.5,
+      "delta": 2.0,
+      "gamma": 0.5,
+      "short_length": 16
+    },
+    {
+      "n": 256,
+      "layout": "single",
+      "prevalence": 1.0,
+      "delta": 0.5,
+      "gamma": 0.5,
+      "short_length": 16
+    },
+    {
+      "n": 256,
+      "layout": "single",
+      "prevalence": 1.0,
+      "delta": 1.0,
+      "gamma": 0.5,
+      "short_length": 16
+    },
+    {
+      "n": 256,
+      "layout": "single",
+      "prevalence": 1.0,
+      "delta": 2.0,
+      "gamma": 0.5,
+      "short_length": 16
+    },
+    {
+      "n": 1024,
+      "layout": "single",
+      "prevalence": 0.5,
+      "delta": 2.0,
+      "gamma": 0.5,
+      "short_length": 16
+    },
+    {
+      "n": 256,
+      "layout": "null",
+      "prevalence": 0.0,
+      "delta": 0.0,
+      "gamma": 0.5,
+      "short_length": 16
+    },
+    {
+      "n": 1024,
+      "layout": "null",
+      "prevalence": 0.0,
+      "delta": 0.0,
+      "gamma": 0.5,
+      "short_length": 16
+    },
+    {
+      "n": 256,
+      "layout": "full",
+      "prevalence": 0.5,
+      "delta": 2.0,
+      "gamma": 0.5,
+      "short_length": 16
+    },
+    {
+      "n": 256,
+      "layout": "multiple",
+      "prevalence": 0.5,
+      "delta": 2.0,
+      "gamma": 0.5,
+      "short_length": 16
+    },
+    {
+      "n": 256,
+      "layout": "short",
+      "prevalence": 0.5,
+      "delta": 2.0,
+      "gamma": 0.5,
+      "short_length": 16
+    }
+  ],
+  "bayesian": {
+    "0.5": {
+      "gamma": 0.5,
+      "a0": 1.0,
+      "b0": 1.0,
+      "omega": 0.5,
+      "hazard": 0.01,
+      "phi_min": 0.05,
+      "region_level": 0.05,
+      "cp_level": 0.05,
+      "quadrature_nodes": 64,
+      "weight_clip": 1e-06
+    }
+  },
+  "python": "3.14.3 (v3.14.3:323c59a5e34, Feb  3 2026, 11:41:37) [Clang 16.0.0 (clang-1600.0.26.6)]",
+  "numpy": "2.4.4",
+  "scipy": "1.17.1",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "git_revision": "86dcb68e8fd1e2b7354cdeffb4ea7004fd0d55fd",
+  "git_dirty": true,
+  "source_sha256": {
+    "__init__.py": "6f10e70575d5b08815f2d1ce0aedb29faa80e63e4659ab364a050cc809fd304a",
+    "__main__.py": "6d8b7d7846a845059d7a3107143f11131f63c5511d669b44085b15ec5e3d2279",
+    "bayes.py": "67bf5ba053eb083f4b2f8e762151e80640fac79c78d51b87797d934dd2039aa1",
+    "benchmark.py": "c1a48f4d792bbba85cb24497aaea8b2d98926f5e7a6abca1413025594146dcd8",
+    "cli.py": "20dc4803c0159d32aefd5ef80c2f929d4c2fbe65e2620d9da8fba3ee527be1e4",
+    "common.py": "33e55b9b20bca8dcbc5f7ea226ed4d5dc3fa134055b4303e5150e577bc04284c",
+    "evidence.py": "3eb0785c78c3762ca4ac341cd27718c1af33d8bb427396dec89931346d8d041d",
+    "metrics.py": "8712aa5a80fbf969dd95261ef400d0a9acc0c1085078d79e4eb10d305e0a467a",
+    "plotting.py": "33425258c55f6e06be5544826537e5fad5d5330996a8c59ca6737f5e0da4e09b",
+    "simulation.py": "0816ad7749ba2ec0db42eda5d7d8634d3c1957c8f8c6ae79fc8cee596ea28817",
+    "spot.py": "a56f7f9b5bfba1afbb437805ee1056bb1d6f6ca29403b7d1fa529f6b6aac79da"
+  },
+  "evidence_preparation_seconds": {
+    "0.5": 0.8400169579545036
+  },
+  "status": "complete",
+  "oracle_fraction": "mean generating prevalence, not realized theta mean",
+  "timing": "inference only; shared evidence preparation reported separately; SPOT includes p-value conversion",
+  "ci": "95% percentile bootstrap of independent documents, 1000 resamples",
+  "spot_reference": "https://arxiv.org/html/2608.14906v2#A3",
+  "elapsed_seconds": 176.30308058299124,
+  "rows": 48000
+}

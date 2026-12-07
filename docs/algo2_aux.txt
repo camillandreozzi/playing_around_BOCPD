@@ -1,0 +1,28 @@
+# Assumptions and methodological limitations:
+#
+# 1. NullTailPValue must produce calibrated null p-values,
+#    using randomized p-values for discrete scores if needed.
+#
+# 2. Token scores must be reconstructed using the original
+#    watermark key and the scheme-specific hashing context.
+#
+# 3. The Bernoulli likelihood assumes conditional independence
+#    within regimes; repeated hashing contexts may violate it.
+#
+# 4. φ represents effective watermark prevalence, rather than
+#    necessarily the true proportion of watermarked tokens.
+#
+# 5. Detected positions represent elevated regime prevalence,
+#    not individually established watermarked tokens.
+#
+# 6. Bayesian FDR controls posterior expected FDP under the
+#    assumed model, not automatically frequentist FDR.
+#
+# 7. Online posterior thresholds do not establish simultaneous
+#    error control across repeated sequential decisions.
+#
+# 8. The LAWS adaptive kernel and odds weights are proposed
+#    extensions. Their frequentist calibration remains open.
+#
+# 9. Immediate online change-point detection may have low power.
+#    Fixed-lag posterior smoothing can improve boundary recovery.

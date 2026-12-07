@@ -1,0 +1,272 @@
+\documentclass{article}
+\usepackage{blindtext}
+\usepackage[a4paper, total={6in, 8in}]{geometry}
+\usepackage{graphicx} 
+\usepackage{amsmath}
+\usepackage{natbib}
+\usepackage{dsfont}
+\usepackage{amssymb}
+\usepackage{xcolor}
+
+\bibliographystyle{unsrtnat}
+\title{\textbf{Working Paper}}
+\author{Camilla Andreozzi}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+We aim at explicitly accounting for 1. the latent state of Watermark or not 2. the spatial structure of the tokens (1-dim).
+Offline vs online should make it faster
+
+\section{Setting}
+\subsection{Token-Level watermark discovery}
+\begin{equation}
+    \begin{split}
+    \mathcal{S} = {1, ..., n}\\
+    \forall s \in \mathcal{S} \quad \theta(s)= \begin{cases} 1 & \text{watermarked token},\\ 0 & \text{unwatermarked token}. \end{cases} 
+    \end{split}
+\end{equation}
+where $\theta(s)$ is the watermark indicator for $s$.
+\subsection{Region-level watermark discovery}
+Define changepoint as $c\in\mathcal{S}$ 
+\begin{equation}
+    \pi(s)=
+\begin{cases}
+\pi_1,&1\leq s<c_1,\\
+\pi_2,&c_1\leq s<c_2,\\
+\vdots\\
+\pi_{M+1},&c_M\leq s\leq n.
+\end{cases}
+\end{equation}
+where $c_1, ... , c_M$ and $M$ are unknown quantities representing the changepoints and the number of changepoints respectively.
+
+\subsection{Hierarchical Bayesian Formulation}
+Let $p_s$ be the watermark p-value associated with token $s$. From \citep{Cai2022LAWS}, define the two-group mixture structure as:
+\begin{equation}
+    \begin{split}
+    \theta_s\mid\pi_s\sim\operatorname{Bernoulli}(\pi_s),\\
+    p_s\mid\theta_s\sim
+    \begin{cases}
+    U(0,1),&\theta_s=0,\\
+    G_1,&\theta_s=1.
+    \end{cases}
+    \end{split}
+\end{equation}
+where $G_1$ is the distribution of the token-level p-values under the alternative hypothesis (when a token is watermarked)
+\begin{equation}
+    G_1(x) = \mathbb{P}[p_s \le x \mid \theta_s = 1].
+\end{equation}
+\begin{equation}   
+    p_s\mid\pi_s\sim(1-\pi_s)U(0,1)+\pi_s G_1.
+\end{equation}
+
+Introduce the change-point indicator $C_s$ that indicates whether the underlying watermark prevalence \(\pi_s\) changes at position \(s\).
+\begin{equation}
+    C_s=\mathds{1}\{\text{new regime starts at }s\}.
+\end{equation}
+
+then the evolution mechanism becomes:
+\begin{equation}
+\pi_s\mid\pi_{s-1},C_s
+\sim
+\begin{cases}
+\delta_{\pi_{s-1}},&C_s=0,\\
+\operatorname{Beta}(a_0,b_0),&C_s=1.
+\end{cases}
+\end{equation}
+where $\delta_{\pi_{s-1}}$ denotes a point mass.
+
+\subsection{Scanning \& Screening}
+The screening variable is:
+\begin{equation}
+    X_s = \mathds{1}\{p_s \le \tau\}
+\end{equation}
+$X_s$ differs in distribution depending on the latent state $\theta_s$:
+\begin{equation}
+    \begin{split}
+        X_s \mid \theta_s = 0 \sim \operatorname{Bernoulli}(\tau),\\
+        X_s \mid \theta_s = 1 \sim \operatorname{Bernoulli}(q_1)
+    \end{split}
+\end{equation}
+where $q_1 = G_1(\tau)$ that is the probability that a watermarked token has a p-value below the screening threshold $\tau$.
+\begin{equation}
+    \begin{split}
+        q_1 = G_1(\tau) = \mathbb{P}(p_s \le \tau \mid \theta_s = 1),\\
+        q_0 = G_0(\tau) = \mathbb{P}(p_s \le \tau \mid \theta_s = 0) = \tau.
+    \end{split}
+\end{equation}
+
+so we get that the distribution of $X_s$ is:
+\begin{equation}
+    X_s \mid \theta_s \sim \operatorname{Bernoulli}((1-\theta_s)\tau + \theta_s q_1)
+\end{equation}
+and marginalising over $\theta_s$:
+\begin{equation}
+    X_s \mid \pi_s \sim \operatorname{Bernoulli}(\tau + (q_1 - \tau)\pi_s))
+\end{equation}
+
+\textcolor{blue}{
+By the law of total probability,
+\begin{equation}
+\label{expectation}
+    \begin{split}
+        \mathbb{E}[X_s] = \mathbb{P}(X_s = 1) \\
+        = \tau(1-\pi_s) + q_1\pi_s \\
+        = \tau + (q_1-\tau)\pi_s.
+    \end{split}
+\end{equation}
+rearranging to isolate the unknown quantity we want to estimate:
+\begin{equation}
+    \pi_s = \frac{\mathbb{E}[X_s]-\tau}{q_1 - \tau}.
+\end{equation}
+However, $q_1$ we don't know because the alternative distribution $G_1$ is not known. We know $q_1 \le 1$ and $q_1 > \tau$:
+\begin{equation}
+    q_1 - \tau \leq 1- \tau
+\end{equation}
+Therefore,
+\begin{equation}
+    \frac{\mathbb{E}[X_s]-\tau}{q_1 - \tau} \geq \frac{\mathbb{E}[X_s]-\tau}{1 - \tau}.
+\end{equation}
+So we can use the RHS as a conservative proxy for $\pi_s$.
+We denote it by
+\begin{equation}
+    \pi^{\tau}_s := \frac{\mathbb{E}[X_s]-\tau}{1 - \tau}
+\end{equation}
+Substituting for \ref{expectation}:
+\begin{equation}
+    \begin{split}
+        \pi^{\tau}_s = \frac{\tau+(q_1-\tau)\pi_s-\tau}{1-\tau} = \\
+     = \frac{q_1-\tau}{1-\tau}\pi_s.   
+    \end{split}
+\end{equation}
+Hence,
+\begin{equation}
+    0 \leq \pi^{\tau}_s \leq \pi_s
+\end{equation}
+}
+Finally, we can rewrite the likelihood of $X_s$ without explicitly specifying $G_1$:
+\begin{equation}
+    X_s \mid \pi^{\tau}_s \sim \operatorname{Bernoulli}(\tau + (1-\tau)\pi^{\tau}_s).
+\end{equation}
+
+\subsection{Bayesian Multiple Change-point detection (offline)}
+We have an unknown partition of the entire document:
+\begin{equation*}
+    \mathcal{C} = \{c_1, ... , c_M\},
+\end{equation*}
+with boundary conditions:
+\begin{equation*}
+    c_0 = 1, \quad c_{M+1} = n+1
+\end{equation*}
+where $n$ is the number of total tokens in the document.
+Within each segment,
+\begin{equation*}
+    \pi^{\tau}_s = \pi^{\tau}_j, \qquad c_j \leq s \leq c_{j+1}
+\end{equation*}
+We aim at performing \textbf{joint inference} on 
+\begin{equation}
+    p(M,\mathcal{C}, \pi^{\tau}_{0:M} \mid X_{1:n})
+\end{equation}
+\paragraph{Prior on $\mathcal{C}$} we assume a constant hazard (might be not the best assumption) and we use a geometric distribution on the partitions.
+\begin{equation}
+    p(\mathcal{C}) = h^M(1-h)^{n-1-M}
+\end{equation}
+\paragraph{Prior on segment prevalence} For each segment, draw:
+\begin{equation*}
+    \pi^{\tau}_j \sim \omega\delta_0 + (1-\omega)\operatorname{Beta}(a_0,b_0).
+\end{equation*}
+
+\paragraph{Posterior Distribution} By Bayes' theorem,
+\begin{equation*}
+    p(\mathcal{C},\mathbf{\pi^{\tau}} \mid {X}) \propto p(\mathcal C)
+\prod_{j=0}^{M}
+\left[
+p(\pi^{\tau}_j)
+\prod_{s=c_j}^{c_{j+1}-1}
+p(X_s\mid\pi^{\tau}_j)
+\right]
+\end{equation*}
+
+
+
+
+
+
+\subsection{Bayesian Online Changepoint Detection}
+Our objective is to estimate:
+\begin{equation}
+    \pi^{\tau}= (\pi^{\tau}_1, ... \pi^{\tau}_n)
+\end{equation}
+We need to introduce the length-variable $r_s$, that is the number of tokens in the current regime.
+Define it as:
+\begin{equation}
+r_s = 
+    \begin{cases}
+        1,&C_s= 1,\\
+        r_{s-1}+1,&C_s=0.
+    \end{cases}
+\end{equation}
+The quantity that BOCPD maintains is not a single estimated $r$, but the entire posterior distribution of $r_s$
+\begin{equation}
+    R_s(r) := \mathbb{P}(r_s = r \mid X_{1:s})
+\end{equation}
+To do so we need to introduce another statistic $G$. $G \in \{1,2, ...\}$ denotes the random length of a regime. 
+The hazard function is:
+\begin{equation}
+    H(r) = \mathbb{P}(G = r \mid G \geq r).
+\end{equation}
+\begin{equation}
+    H(r) = \frac{\mathbb{P}(G=r)}{\mathbb{P}(G \geq r)}= \frac{p_G(r)}{\sum_{g = r}^{\infty}p_G(g)}.
+\end{equation}
+This is from Equation (5) of \cite{adams2007bayesianonlinechangepointdetection}. It basically asks: given that the current regime has already lasted $r$ tokens, what is the probability that it ends now, such that the next token begins a new regime? 
+Thus, 
+\begin{equation}
+    H(r) = \mathbb{P}(r_s=1 \mid r_{s-1} = r)
+\end{equation}
+and
+\begin{equation}
+    1- H(r) = \mathbb{P}(r_s = r +1  \mid r_{s-1} = r).
+\end{equation}
+The transition probability is therefore:
+\begin{equation}
+    \mathbb{P}(r_s=j \mid r_{s-1} = r) \begin{cases}
+        H(r),&j = 1,\\
+        1-H(r), &j = r+1,\\
+        0, & \text{otherwise.}
+    \end{cases}
+\end{equation}
+\paragraph{Prior on the Changepoint (hazard)}
+The hazard represents the prior probability over a changepoint before taking the new observation into account.
+The simplest assumption and also the more fitting is assuming a constant hazard.
+\begin{equation}
+    \begin{split}
+        G \sim \operatorname{Geometric}(h),\\
+        \mathbb{P}(G = r) = h(1-h)^{r-1}\\
+        \mathbb{P}(G \geq r) = (1-h)^{r-1}.
+    \end{split}
+\end{equation}
+Giving,
+\begin{equation}
+    H(r) = \frac{h(1-h)^{r-1}}{(1-h)^{r-1}} = h
+\end{equation}
+that is an hazard that does not depend on the length of the current regime. (memoryless property of the geometric)
+So we have an easy parametric characterization of the hazard via:
+\begin{equation}
+    \mathbb{E}[G] = \frac{1}{h}
+\end{equation}
+\begin{equation}
+    H(r) = \frac{1}{\ell}
+\end{equation}
+where $\ell$ is the prior expenced segment length, in tokens.
+\textcolor{blue}{This constant prior is an initial setting that we may then relax with more appropriate assumptions.}
+
+
+
+
+\newpage
+\bibliography{ref}
+
+\end{document}

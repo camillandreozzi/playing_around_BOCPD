@@ -1,0 +1,9 @@
+method,documents,discoveries_equal,region_iou_max_abs_diff,region_fdp_max_abs_diff,token_iou_max_abs_diff
+bench_bayes_t0.01,3000,3000,0.0,0.0,0.0
+bench_bayes_t0.05,3000,3000,0.0,0.0,0.0
+bench_bayes_t0.1,3000,3000,0.0,0.0,0.0
+bench_bayes_t0.2,3000,3000,0.0,0.0,0.0
+bench_wiser_t0.01,3000,3000,0.0,0.0,0.0
+bench_wiser_t0.05,3000,3000,0.0,0.0,0.0
+bench_wiser_t0.1,3000,3000,0.0,0.0,0.0
+bench_wiser_t0.2,3000,3000,0.0,0.0,0.0

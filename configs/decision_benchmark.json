@@ -1,0 +1,46 @@
+{
+ "experiment": "benchmark",
+ "benchmark_config": "configs/hazard_comparison.json",
+ "benchmark_results": "results/hazard_comparison",
+ "seed": 20261212,
+ "null_calibration": 4000,
+ "samples": 256,
+ "alphas": [
+  0.01,
+  0.05
+ ],
+ "cost_ratios": [
+  2,
+  4,
+  9,
+  19
+ ],
+ "levels": [
+  0.01,
+  0.025,
+  0.05,
+  0.1,
+  0.15,
+  0.2
+ ],
+ "boundary_tolerance": 10,
+ "bootstrap": 2000,
+ "factors": [
+  "n",
+  "layout",
+  "prevalence",
+  "delta",
+  "segments"
+ ],
+ "examples": {
+  "replicates_below": 2
+ },
+ "figure_examples": [
+  "single_n256_pi0.5_d2_g0.5_r0",
+  "multiple_n256_pi0.5_d2_g0.5_r0",
+  "short_n256_pi0.5_d2_g0.5_r0",
+  "single_n1024_pi0.5_d2_g0.5_r0",
+  "single_n256_pi0.25_d1_g0.5_r0",
+  "null_n256_pi0_d0_g0.5_r0"
+ ]
+}

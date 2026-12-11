@@ -1,0 +1,81 @@
+{
+ "synthetic_config": "configs/decision_synthetic.json",
+ "exhaustive": {
+  "seed": 20261213,
+  "lengths": [
+   8,
+   10,
+   12
+  ],
+  "p1": [
+   0.45,
+   0.65,
+   0.9
+  ],
+  "gamma": 0.25,
+  "documents": 100,
+  "samples": 256,
+  "levels": [
+   0.01,
+   0.025,
+   0.05,
+   0.1,
+   0.15,
+   0.2
+  ],
+  "variants": [
+   {
+    "name": "default",
+    "bayesian": {}
+   },
+   {
+    "name": "hazard0.1",
+    "bayesian": {
+     "hazard": 0.1
+    }
+   }
+  ]
+ },
+ "convergence": {
+  "seed": 20261214,
+  "documents_per_config": 10,
+  "null_documents": 20,
+  "sizes": [
+   16,
+   32,
+   64,
+   128,
+   256,
+   512,
+   1024,
+   2048,
+   4096
+  ],
+  "repeats": 10,
+  "reference": 32768,
+  "levels": [
+   0.05,
+   0.2
+  ]
+ },
+ "runtime": {
+  "seed": 20261215,
+  "lengths": [
+   256,
+   400,
+   1024
+  ],
+  "documents": 10,
+  "repeats": 3,
+  "samples": 256,
+  "gamma": 0.25
+ },
+ "gate_validation": {
+  "seed": 20261216,
+  "documents": 4000,
+  "studies": [
+   "results/decision_study/synthetic",
+   "results/decision_study/benchmark"
+  ]
+ }
+}

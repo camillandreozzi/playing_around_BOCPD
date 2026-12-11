@@ -1,0 +1,22 @@
+study,quantity,iou
+synthetic,select every token (A),0.25
+synthetic,wiser_default,0.3742449678556757
+synthetic,E_q0.05,0.4491776548613155
+synthetic,F_q0.05,0.4509846203317561
+synthetic,E_q0.2,0.46719284259283284
+synthetic,F_q0.2,0.5179413246700739
+synthetic,D,0.5481966152609139
+synthetic,B,0.5531826715867482
+synthetic,best fixed threshold in hindsight (pi > 0.44),0.5560629817668366
+synthetic,best cut of each document's ranking (uses truth),0.7125372163625527
+benchmark,select every token (A),0.5384615384615384
+benchmark,wiser_default,0.1500411318990367
+benchmark,bench_wiser_t0.1,0.30692432710176615
+benchmark,E_q0.05,0.33653985165524447
+benchmark,F_q0.05,0.33762986215636515
+benchmark,E_q0.2,0.4045847948715295
+benchmark,F_q0.2,0.43362061253207485
+benchmark,D,0.5337743787497796
+benchmark,B,0.5102577372127746
+benchmark,best fixed threshold in hindsight (pi > 0.20),0.5629053007509679
+benchmark,best cut of each document's ranking (uses truth),0.7839129781428523

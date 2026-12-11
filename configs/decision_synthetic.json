@@ -1,0 +1,59 @@
+{
+ "experiment": "synthetic",
+ "seed": 20261210,
+ "n": 400,
+ "gamma": 0.25,
+ "proportions": [
+  0.1,
+  0.4
+ ],
+ "segments": [
+  1,
+  3
+ ],
+ "p1": [
+  0.45,
+  0.65
+ ],
+ "min_separation": 10,
+ "replicates": 100,
+ "null_evaluation": 1000,
+ "null_calibration": 4000,
+ "samples": 256,
+ "alphas": [
+  0.01,
+  0.05
+ ],
+ "cost_ratios": [
+  2,
+  4,
+  9,
+  19
+ ],
+ "levels": [
+  0.01,
+  0.025,
+  0.05,
+  0.1,
+  0.15,
+  0.2
+ ],
+ "boundary_tolerance": 10,
+ "bootstrap": 2000,
+ "bayesian": {},
+ "factors": [
+  "proportion",
+  "segments",
+  "p1"
+ ],
+ "examples": {
+  "replicates_below": 3
+ },
+ "figure_examples": [
+  "rho0.4_K3_p0.45_r0",
+  "rho0.1_K3_p0.65_r0",
+  "rho0.4_K1_p0.65_r0",
+  "rho0.1_K1_p0.45_r0",
+  "null_r0"
+ ]
+}

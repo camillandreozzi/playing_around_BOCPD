@@ -97,6 +97,34 @@ The selected online variant has low all-null discovery probability in this test,
 
 Examples always use replicate zero, with calibration target 0.05 when available. Heatmaps require multiple prevalences and boosts, so the smoke suite omits them. Runtime excludes shared evidence-table preparation, calibration, simulation, file I/O, summaries, and plotting. Bayesian offline posteriors and AOL scores are timed once per document. Online posteriors are timed once per distinct hazard and reused across targets sharing that hazard; selection overhead is added. An abstaining operating point needs only an empty mask; its reported time excludes unused inference, even though the benchmark computes scores for other operating points and diagnostics. Python/NumPy timings are implementation measurements, not a speed comparison against the authors' compiled software.
 
+## Decision-rule study
+
+The offline posterior gives every token a probability of being watermarked. A decision rule turns those probabilities into a selected region. This study keeps the posterior fixed and compares six rules on 1,800 synthetic and 3,000 benchmark documents, with WISER as a reference. See the **[full report](results/decision_study/report.md)**.
+
+**Recommended rule:** test the document with the Bayes-factor gate at level 0.05, then select every token with posterior probability above 0.8. `detect_offline` still uses the existing rule: the largest set whose posterior FDR is at most 0.05.
+
+| | Synthetic: existing | Synthetic: recommended | Benchmark: existing | Benchmark: recommended |
+|---|---:|---:|---:|---:|
+| Region IoU | 0.449 | **0.495** | 0.337 | **0.399** |
+| Region FDR | 0.055 | 0.074 | 0.035 | 0.056 |
+| Unwatermarked documents flagged | 0.2% | 1.3% | 0.0% | 3.5% |
+
+- **Thresholding the posterior gives the best localization at equal error.** At region FDR 0.10, it scores 0.049 (synthetic) and 0.063 (benchmark) higher IoU than the existing rule.
+- **Maximizing expected IoU under the same posterior FDR limit** also beats the existing rule, but by 0.002 IoU or less at 0.05. The gain reaches 0.029 to 0.051 at 0.20.
+- **Posterior FDR is not empirical FDR.** When the existing rule selects anything in a watermarked document, 7% to 9% of its selection is false on average, against a nominal 5%. The gap is largest with several watermarked segments.
+
+The 0.8 cutoff was chosen after seeing these results, so confirm it on new documents. Both experiments are simulations with no language-model text.
+
+![IoU against empirical FDR by decision rule, benchmark](results/decision_study/benchmark/figures/pareto_iou_fdr.png)
+
+```sh
+python3 scripts/run_benchmark.py decision-study --config configs/decision_synthetic.json --output results/my-decision-synthetic
+python3 scripts/run_benchmark.py decision-study --config configs/decision_benchmark.json --output results/my-decision-benchmark
+python3 scripts/run_benchmark.py decision-checks --config configs/decision_checks.json --output results/my-decision-checks
+# Rebuild the report's extra tables and figures from the saved results and cached posteriors:
+python3 results/decision_study/report_analysis.py
+```
+
 ## Algorithms and source fidelity
 
 | Method | Evidence and decision | Causal in this benchmark? |
